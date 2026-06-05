@@ -1,10 +1,10 @@
---  vulkanada.gpr -- the binding crate (library only).
+--  vulkan_ada.gpr -- the binding crate (library only).
 --  Compiles the thin binding + the SPARK safety layer. No executables and no
 --  loader link here, so Alire's index CI can build it in a clean container;
 --  the system Vulkan loader is linked by *your* application, not the crate.
 --  Demos live in examples.gpr (they need a loader).
 
-project Vulkanada is
+project Vulkan_Ada is
 
    for Source_Dirs use ("src");
    for Object_Dir  use "obj";
@@ -13,4 +13,4 @@ project Vulkanada is
       for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa");
    end Compiler;
 
-end Vulkanada;
+end Vulkan_Ada;
