@@ -7,4 +7,4 @@ maintainers = ["Tony Gair <tony.gair@thedarkfactory.co.uk>"]
 maintainers-logins = ["tonygair"]
 project-files = ["vulkanada.gpr"]
 tags = ["vulkan", "graphics", "gpu", "binding", "spark"]
-website = "https://github.com/tonygair/vulkanada"
+website = "https://github.com/the-dark-factory/vulkanada"
