@@ -1,0 +1,28 @@
+--  vulkanada.gpr -- thin Vulkan binding + first-light test.
+--
+--  Build (Mac needs LIBRARY_PATH to the SDK for -lSystem at link time;
+--  see reference_bill_alire_link_fix):
+--    LIBRARY_PATH=$(xcrun --show-sdk-path)/usr/lib \
+--      gprbuild -P vulkanada.gpr
+--  Run:
+--    ./bin/vk_first_light
+
+project Vulkanada is
+
+   for Source_Dirs use ("src", "test");
+   for Object_Dir  use "obj";
+   for Exec_Dir    use "bin";
+   for Main        use ("vk_first_light.adb", "vk_first_light_gen.adb", "vk_safe_demo.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa");
+   end Compiler;
+
+   package Linker is
+      --  Link the Khronos Vulkan loader (brew: vulkan-loader) and burn an
+      --  rpath so the dylib is found at run time.
+      for Default_Switches ("Ada") use
+        ("-L/opt/homebrew/lib", "-lvulkan", "-Wl,-rpath,/opt/homebrew/lib");
+   end Linker;
+
+end Vulkanada;

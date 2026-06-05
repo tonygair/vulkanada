@@ -1,0 +1,9 @@
+--  genada.gpr -- the Vulkan generator's logic, re-forged as verified SPARK-Ada.
+--  Prove:  gnatprove -P genada.gpr --level=2 --report=all
+project Genada is
+   for Source_Dirs use (".");
+   for Object_Dir  use "obj";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnatU", "-gnata", "-gnat2022", "-gnatwa");
+   end Compiler;
+end Genada;

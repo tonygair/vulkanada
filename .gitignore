@@ -1,0 +1,19 @@
+# build artifacts
+obj/
+bin/
+gen-ada/obj/
+*.ali
+*.o
+*.so
+*.dylib
+
+# gnatprove
+gnatprove/
+
+# Alire
+alire/
+config/
+
+# editor / OS
+*~
+.DS_Store
