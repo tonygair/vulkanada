@@ -1,0 +1,24 @@
+--  examples.gpr -- demos and proof witnesses. NOT part of the published crate:
+--  these link the system Vulkan loader, so build them locally with a loader
+--  present. On macOS: `brew install vulkan-loader molten-vk`, then
+--    LIBRARY_PATH=$(xcrun --show-sdk-path)/usr/lib gprbuild -P examples.gpr
+
+with "vulkanada.gpr";
+
+project Examples is
+
+   for Source_Dirs use ("test");
+   for Object_Dir  use "obj-examples";
+   for Exec_Dir    use "bin";
+   for Main use ("vk_first_light.adb", "vk_first_light_gen.adb", "vk_safe_demo.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa");
+   end Compiler;
+
+   package Linker is
+      for Default_Switches ("Ada") use
+        ("-L/opt/homebrew/lib", "-lvulkan", "-Wl,-rpath,/opt/homebrew/lib");
+   end Linker;
+
+end Examples;

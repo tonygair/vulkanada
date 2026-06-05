@@ -1,9 +1,7 @@
 --  Vk_Safe body -- trusted C-interop glue (SPARK_Mode Off). It is the only
 --  place that touches the raw Vk binding; the verified contract is in the spec.
 
-with Interfaces;          use Interfaces;
 with Interfaces.C.Strings;
-with System;
 
 package body Vk_Safe
   with SPARK_Mode => Off
@@ -14,7 +12,7 @@ is
       Ext   : constant Interfaces.C.Strings.chars_ptr :=
          Interfaces.C.Strings.New_String ("VK_KHR_portability_enumeration");
       Names : aliased constant
-         array (0 .. 0) of Interfaces.C.Strings.chars_ptr := (0 => Ext);
+         array (0 .. 0) of Interfaces.C.Strings.chars_ptr := [0 => Ext];
       Info  : aliased Vk.Instance_Create_Info_T :=
         (s_Type                     => Vk.STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
          p_Next                     => System.Null_Address,
@@ -69,7 +67,7 @@ is
       Dev_Ext   : constant Interfaces.C.Strings.chars_ptr :=
          Interfaces.C.Strings.New_String ("VK_KHR_portability_subset");
       Dev_Names : aliased constant
-         array (0 .. 0) of Interfaces.C.Strings.chars_ptr := (0 => Dev_Ext);
+         array (0 .. 0) of Interfaces.C.Strings.chars_ptr := [0 => Dev_Ext];
       DInfo : aliased Vk.Device_Create_Info_T :=
         (s_Type                     => Vk.STRUCTURE_TYPE_DEVICE_CREATE_INFO,
          p_Next                     => System.Null_Address,

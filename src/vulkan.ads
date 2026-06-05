@@ -11,7 +11,6 @@
 --  this thin layer is the raw ABI; the SPARK-safe layer rides on top.
 --  =====================================================================
 
-with Interfaces;           use Interfaces;
 with Interfaces.C;
 with Interfaces.C.Strings;
 with System;

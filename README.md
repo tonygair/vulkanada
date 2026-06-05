@@ -38,11 +38,12 @@ pattern before generation; `src/vk.ads` (package `Vk`) is canonical.
 
 ## Build
 
-Requires GNAT + GPRbuild (e.g. via [Alire](https://alire.ada.dev/)) and a Vulkan loader.
+Requires GNAT + GPRbuild (e.g. via [Alire](https://alire.ada.dev/)).
 
 ```sh
-gprbuild  -P vulkanada.gpr     # build the binding + demos
-gnatprove -P vulkanada.gpr     # check the SPARK safety proofs
+gprbuild  -P vulkanada.gpr     # build the binding (library; no loader needed)
+gprbuild  -P examples.gpr      # build the demos (links a Vulkan loader)
+gnatprove -P examples.gpr      # check the SPARK safety proofs
 ```
 
 On macOS install the loader and MoltenVK (`brew install vulkan-loader molten-vk`)

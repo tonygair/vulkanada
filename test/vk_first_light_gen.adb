@@ -15,7 +15,7 @@ procedure Vk_First_Light_Gen is
    Portability_Ext : constant Interfaces.C.Strings.chars_ptr :=
       Interfaces.C.Strings.New_String ("VK_KHR_portability_enumeration");
    Ext_Names : aliased constant
-      array (0 .. 0) of Interfaces.C.Strings.chars_ptr := (0 => Portability_Ext);
+      array (0 .. 0) of Interfaces.C.Strings.chars_ptr := [0 => Portability_Ext];
 
    Info : aliased Vk.Instance_Create_Info_T :=
      (s_Type                     => Vk.STRUCTURE_TYPE_INSTANCE_CREATE_INFO,

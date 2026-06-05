@@ -1,5 +1,6 @@
 # build artifacts
 obj/
+obj-examples/
 bin/
 gen-ada/obj/
 *.ali

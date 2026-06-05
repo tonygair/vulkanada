@@ -14,7 +14,7 @@ procedure Vk_First_Light is
    Portability_Ext : constant Interfaces.C.Strings.chars_ptr :=
       Interfaces.C.Strings.New_String ("VK_KHR_portability_enumeration");
    Ext_Names : aliased constant
-      array (0 .. 0) of Interfaces.C.Strings.chars_ptr := (0 => Portability_Ext);
+      array (0 .. 0) of Interfaces.C.Strings.chars_ptr := [0 => Portability_Ext];
 
    Info : aliased Vulkan.Instance_Create_Info_Type;
    Inst : aliased Vulkan.Instance_Type := Vulkan.Null_Instance;
