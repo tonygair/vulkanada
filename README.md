@@ -31,7 +31,8 @@ live on Apple silicon through MoltenVK.
 | `src/vk_safe.{ads,adb}` | hand-authored SPARK safety layer — `Safe_Instance`, `Safe_Device` |
 | `src/vk_safe_gen.{ads,adb}` | **generated** `Safe_<Handle>` wrappers for the uniform device-child objects |
 | `gen/vkgen.go`, `gen/safegen.go` | the generators (`vk.xml` → Ada) |
-| `registry/vk.xml` | the Khronos registry (input; Apache-2.0) |
+| `scripts/gen.sh` | regenerates `src/` from `registry/vk.xml` (deterministic) |
+| `registry/vk.xml` | the **vendored** Khronos registry (input; Apache-2.0) |
 | `gen-ada/` | the generators' own logic being re-expressed as verified SPARK-Ada (in progress) |
 | `test/` | first-light demos + `gnatprove` proof witnesses |
 
@@ -52,14 +53,31 @@ On macOS install the loader and MoltenVK (`brew install vulkan-loader molten-vk`
 and enable the portability extension at instance creation — see
 `test/vk_first_light.adb`.
 
-## Regenerate
+## Regenerating the binding
 
-The binding is generated, so a new Vulkan release is a re-run, not a rewrite:
+`src/vk.ads` and `src/vk_safe_gen.{ads,adb}` are pure machine output — never
+hand-edited. They are stamped from Khronos's machine-readable registry by the two
+Go generators. The hand-authored layer (`src/vk_safe.{ads,adb}`, `src/vulkan.ads`)
+is the moat and is left untouched.
+
+The input is **vendored and pinned** — `registry/vk.xml` is committed in-tree, so
+generation needs no download, no network and no Vulkan SDK:
+
+- **Vulkan-Headers tag** `v1.4.353` (`VK_HEADER_VERSION 353`)
+- **source** [`KhronosGroup/Vulkan-Headers`](https://github.com/KhronosGroup/Vulkan-Headers) `registry/vk.xml` at that tag
+- **sha256** `5ae48259c0196c3832a5a86390b016f09051888b132b9439a381f5e25a168b81`
+
+To regenerate (a new Vulkan release is a re-run, not a rewrite — drop a newer
+`vk.xml` in `registry/`, record its tag + sha in `scripts/gen.sh`, and re-run):
 
 ```sh
-go run gen/vkgen.go   registry/vk.xml src/vk.ads
-go run gen/safegen.go registry/vk.xml src
+./scripts/gen.sh
 ```
+
+It runs `go run gen/vkgen.go` and `go run gen/safegen.go` over the vendored
+`registry/vk.xml`. On an unchanged registry the output is **byte-faithful**:
+`git diff src/` after a run is empty — that empty diff is the recipe's
+correctness test. Requires only a Go toolchain.
 
 ## Status
 
