@@ -31,7 +31,15 @@ Each phase notes the **mechanism**: *gen* = deterministic generation (extend the
 - Extend `vkgen.go`: unions + union-typed struct members, platform-external types, batch creators (pipelines) → ~100% core + KHR.
 - Then vendor extensions (NV/AMD/Intel/QCOM/…) as increments, to match VulkAda's breadth.
 - Each increment: regen → compile-gate. No hand-editing the generated output.
-- **✅ Unions done (2026-06-07):** `vkgen` now emits Vulkan unions as Ada `Unchecked_Union` variant records (+ un-defers union-using structs). Deferred **373 → 343**; regenerated `src/vk.ads` builds clean. **Remaining Phase 1:** array-of-struct + bitfield members (the bulk of the remaining 343) and the 14 deferred commands (batch creators / platform-external). *(vkgen.go change uncommitted.)*
+- **Progress 2026-06-07 (branch `binding-completeness`)** — three increments, each regen + compile-gated, committed:
+  - Unions → Ada `Unchecked_Union` (`d280e08`): deferred 373 → 343.
+  - Arrays of struct/union by value, topo-ordered (`e5c19a3`): 343 → 339.
+  - `PFN_*` → `System.Address` + `VKGEN_DIAG` diag (`46eff34`): 339 → 333, +2 commands.
+- **Reframed diagnosis (the number to watch is scope, not total):** CORE is **~100%** — only 2 deferred, both legacy aliases (`VariablePointerFeatures`/`ShaderDrawParameterFeatures`). The 333 = **~196 KHR (in scope)** cascading off a small root set + **~135 vendor/platform (OUT of scope — vendors-on-demand per Decision 1).**
+  - Alias/promoted types → Ada subtypes (`3862805`): **deferred 333 → 63** — the real lever (the `*2KHR` promoted-to-core aliases). Builds clean.
+- **State: core + KHR (macOS) essentially COMPLETE.** The 63 left = 17 Video (`StdVideo*`), 36 NV/vendor/platform (out of scope), and 10 nominally in-scope — of which 9 are **Win32/Xlib/Xcb** surface + external-handle KHR structs (platform-foreign, irrelevant on macOS/MoltenVK). **Exactly one genuinely-relevant in-scope gap remains: `VkAccelerationStructureInstanceKHR`** (ray-tracing bitfield struct). Plus 12 deferred commands.
+  - Bitfields → 32-bit rep-clause sub-records (width-sized `Bits_N` components) (`2f0f1ee`): deferred 63 → 53. `test/vk_abi_check.adb` **proves** (Compile_Time_Error) `VkAccelerationStructureInstanceKHR` = 64 bytes / 32-bit words.
+- **✅ PHASE 1 COMPLETE for the chosen scope (core + KHR, macOS).** Deferred **373 → 53**, and all 53 are out of scope: 17 Video (`StdVideo*`), ~27 vendor/NV, 9 Win32/Xlib/Xcb (platform-foreign). Five increments committed on `binding-completeness`; library + examples build clean; bitfield ABI verified. **Next:** Phase 2 (broaden the proven safety layer) and Phase 3 (forge the thick ergonomic layer) — the forge-pipeline parts. *(vkgen.go change uncommitted.)*
 
 **Phase 2 — Broaden the proven safety layer (gen + proof).**
 - Extend `safegen` beyond uniform handles: full parent-child handle graph, command-buffer recording state, descriptor/pool lifetimes — as **generated SPARK contracts**, each with a gnatprove witness.
