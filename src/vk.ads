@@ -2938,6 +2938,16 @@ package Vk is
    end record
      with Convention => C;
 
+   type Arr_Offset3_D_T_2 is array (0 .. 1) of Offset3_D_T
+     with Convention => C;
+   type Image_Blit_T is record
+      src_Subresource : Image_Subresource_Layers_T;
+      src_Offsets : Arr_Offset3_D_T_2;
+      dst_Subresource : Image_Subresource_Layers_T;
+      dst_Offsets : Arr_Offset3_D_T_2;
+   end record
+     with Convention => C;
+
    type Buffer_Image_Copy_T is record
       buffer_Offset : Interfaces.Unsigned_64;
       buffer_Row_Length : Interfaces.Unsigned_32;
@@ -9286,6 +9296,16 @@ package Vk is
    end record
      with Convention => C;
 
+   type Image_Blit2_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      src_Subresource : Image_Subresource_Layers_T;
+      src_Offsets : Arr_Offset3_D_T_2;
+      dst_Subresource : Image_Subresource_Layers_T;
+      dst_Offsets : Arr_Offset3_D_T_2;
+   end record
+     with Convention => C;
+
    type Buffer_Image_Copy2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -15268,6 +15288,18 @@ package Vk is
    end record
      with Convention => C;
 
+   type Arr_Memory_Type_T_32 is array (0 .. 31) of Memory_Type_T
+     with Convention => C;
+   type Arr_Memory_Heap_T_16 is array (0 .. 15) of Memory_Heap_T
+     with Convention => C;
+   type Physical_Device_Memory_Properties_T is record
+      memory_Type_Count : Interfaces.Unsigned_32;
+      memory_Types : Arr_Memory_Type_T_32;
+      memory_Heap_Count : Interfaces.Unsigned_32;
+      memory_Heaps : Arr_Memory_Heap_T_16;
+   end record
+     with Convention => C;
+
    type Cluster_Acceleration_Structure_Commands_Info_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -15286,6 +15318,13 @@ package Vk is
       s_Type : Structure_Type_T;
       p_Next : System.Address;
       properties : Physical_Device_Properties_T;
+   end record
+     with Convention => C;
+
+   type Physical_Device_Memory_Properties2_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      memory_Properties : Physical_Device_Memory_Properties_T;
    end record
      with Convention => C;
 

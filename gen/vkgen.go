@@ -257,13 +257,12 @@ func extractBracketNums(s string) []string {
 }
 
 // arrayComponent resolves a fixed-array member to (elemType, dimension sizes).
-func arrayComponent(m Member, known, constants map[string]string, isStruct map[string]bool) (string, []int, bool) {
+func arrayComponent(m Member, known, constants map[string]string, isStruct, isUnion map[string]bool) (string, []int, bool, bool) {
 	var elem string
+	composite := false // element is a struct/union (emitted in topo order, not up-front)
 	switch {
 	case strings.Contains(m.Text, "*"):
 		elem = "System.Address"
-	case isStruct[m.Type]:
-		return "", nil, false // array of struct-by-value: defer (declaration order)
 	default:
 		if a, ok := cscalar[m.Type]; ok {
 			elem = a
@@ -271,32 +270,35 @@ func arrayComponent(m Member, known, constants map[string]string, isStruct map[s
 			elem = a
 		} else if a, ok := known[m.Type]; ok {
 			elem = a
+			if isStruct[m.Type] || isUnion[m.Type] {
+				composite = true // array of struct/union by value: emit after the element type
+			}
 		} else {
-			return "", nil, false
+			return "", nil, false, false
 		}
 	}
 	var dimStrs []string
 	if m.EnumDim != "" {
 		v, ok := constants[m.EnumDim]
 		if !ok {
-			return "", nil, false
+			return "", nil, false, false
 		}
 		dimStrs = []string{v}
 	} else {
 		dimStrs = extractBracketNums(m.Text)
 	}
 	if len(dimStrs) == 0 {
-		return "", nil, false
+		return "", nil, false, false
 	}
 	var sizes []int
 	for _, d := range dimStrs {
 		n, err := strconv.Atoi(d)
 		if err != nil || n < 1 {
-			return "", nil, false
+			return "", nil, false, false
 		}
 		sizes = append(sizes, n)
 	}
-	return elem, sizes, true
+	return elem, sizes, composite, true
 }
 
 func main() {
@@ -354,7 +356,8 @@ func main() {
 	// Named array component types (Ada forbids anonymous array components).
 	arrayTypes := map[string]string{}
 	var arrayDefs []string
-	arrayName := func(elem string, sizes []int) string {
+	compArrayPending := map[string][]string{} // elemVk -> array decls, emitted after the element type (topo order)
+	arrayName := func(elem string, sizes []int, composite bool, elemVk string) string {
 		sig := elem + fmt.Sprint(sizes)
 		if n, ok := arrayTypes[sig]; ok {
 			return n
@@ -371,8 +374,12 @@ func main() {
 		}
 		name := "Arr_" + tag + "_" + strings.Join(ss, "x")
 		arrayTypes[sig] = name
-		arrayDefs = append(arrayDefs, fmt.Sprintf(
-			"   type %s is array (%s) of %s\n     with Convention => C;\n", name, strings.Join(rs, ", "), elem))
+		decl := fmt.Sprintf("   type %s is array (%s) of %s\n     with Convention => C;\n", name, strings.Join(rs, ", "), elem)
+		if composite {
+			compArrayPending[elemVk] = append(compArrayPending[elemVk], decl) // wait for the element type
+		} else {
+			arrayDefs = append(arrayDefs, decl)
+		}
 		return name
 	}
 
@@ -488,8 +495,8 @@ func main() {
 				continue
 			}
 			if strings.Contains(m.Text, "[") || m.EnumDim != "" {
-				if elem, sizes, ok := arrayComponent(m, known, constants, isStruct); ok {
-					arrayName(elem, sizes)
+				if elem, sizes, composite, ok := arrayComponent(m, known, constants, isStruct, isUnion); ok && !composite {
+					arrayName(elem, sizes, false, "")
 				}
 			}
 		}
@@ -517,11 +524,14 @@ func main() {
 			}
 			seenF[strings.ToLower(fn)] = true
 			if strings.Contains(m.Text, "[") || m.EnumDim != "" {
-				elem, sizes, ok := arrayComponent(m, known, constants, isStruct)
+				elem, sizes, composite, ok := arrayComponent(m, known, constants, isStruct, isUnion)
 				if !ok {
 					return "", nil, false
 				}
-				fields = append(fields, fmt.Sprintf("      %s : %s;", fn, arrayName(elem, sizes)))
+				if composite {
+					deps = append(deps, m.Type) // element type must be emitted first
+				}
+				fields = append(fields, fmt.Sprintf("      %s : %s;", fn, arrayName(elem, sizes, composite, m.Type)))
 				continue
 			}
 			mt, ok := memberType(m, known)
@@ -556,11 +566,14 @@ func main() {
 			seenF[strings.ToLower(fn)] = true
 			var mt string
 			if strings.Contains(m.Text, "[") || m.EnumDim != "" {
-				elem, sizes, ok := arrayComponent(m, known, constants, isStruct)
+				elem, sizes, composite, ok := arrayComponent(m, known, constants, isStruct, isUnion)
 				if !ok {
 					return "", nil, false
 				}
-				mt = arrayName(elem, sizes)
+				if composite {
+					deps = append(deps, m.Type)
+				}
+				mt = arrayName(elem, sizes, composite, m.Type)
 			} else {
 				var ok bool
 				mt, ok = memberType(m, known)
@@ -612,6 +625,16 @@ func main() {
 			}
 			if !ready {
 				continue
+			}
+			// Emit composite array types this struct/union uses (element deps are
+			// already on disk), immediately before the type that uses them.
+			for _, d := range deps {
+				if pa := compArrayPending[d]; pa != nil {
+					for _, decl := range pa {
+						b.WriteString(decl)
+					}
+					delete(compArrayPending, d)
+				}
 			}
 			if typeDecl(adaType(t.Name()), body) {
 				structs++
