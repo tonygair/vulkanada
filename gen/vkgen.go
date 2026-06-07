@@ -53,6 +53,7 @@ type TypeDef struct {
 	NameAttr string   `xml:"name,attr"`
 	NameElem string   `xml:"name"`
 	Inner    string   `xml:"type"`
+	Alias    string   `xml:"alias,attr"`
 	Members  []Member `xml:"member"`
 }
 type Member struct {
@@ -606,6 +607,17 @@ func main() {
 		progress := false
 		for _, t := range reg.Types.Type {
 			if (t.Category != "struct" && t.Category != "union") || t.Name() == "" || emittedS[t.Name()] {
+				continue
+			}
+			if t.Alias != "" { // promoted/aliased type -> Ada subtype, once the target is on disk
+				if !emittedS[t.Alias] {
+					continue
+				}
+				if typeDecl(adaType(t.Name()), fmt.Sprintf("   subtype %s is %s;\n", adaType(t.Name()), adaType(t.Alias))) {
+					structs++
+				}
+				emittedS[t.Name()] = true
+				progress = true
 				continue
 			}
 			var body string

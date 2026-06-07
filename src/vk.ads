@@ -2740,6 +2740,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Buffer_Usage_Flags2_Create_Info_KHR_T is Buffer_Usage_Flags2_Create_Info_T;
    type Buffer_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -2982,6 +2983,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Copy_Memory_Indirect_Command_NV_T is Copy_Memory_Indirect_Command_KHR_T;
    type Copy_Memory_Indirect_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -3002,6 +3004,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Copy_Memory_To_Image_Indirect_Command_NV_T is Copy_Memory_To_Image_Indirect_Command_KHR_T;
    type Copy_Memory_To_Image_Indirect_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -3128,6 +3131,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Create_Flags2_Create_Info_KHR_T is Pipeline_Create_Flags2_Create_Info_T;
    type Vertex_Input_Binding_Description_T is record
       binding : Interfaces.Unsigned_32;
       stride : Interfaces.Unsigned_32;
@@ -4209,6 +4213,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_External_Sci_Buf_Features_NV_T is Physical_Device_External_Memory_Sci_Buf_Features_NV_T;
    type Win32_Keyed_Mutex_Acquire_Release_Info_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4269,6 +4274,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Private_Data_Create_Info_EXT_T is Device_Private_Data_Create_Info_T;
    type Private_Data_Slot_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4276,6 +4282,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Private_Data_Slot_Create_Info_EXT_T is Private_Data_Slot_Create_Info_T;
    type Physical_Device_Private_Data_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4283,6 +4290,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Private_Data_Features_EXT_T is Physical_Device_Private_Data_Features_T;
    type Physical_Device_Device_Generated_Commands_Properties_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4540,6 +4548,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Features2_KHR_T is Physical_Device_Features2_T;
    type Format_Properties2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4547,6 +4556,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Format_Properties2_KHR_T is Format_Properties2_T;
    type Image_Format_Properties2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4554,6 +4564,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Format_Properties2_KHR_T is Image_Format_Properties2_T;
    type Physical_Device_Image_Format_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4565,6 +4576,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Image_Format_Info2_KHR_T is Physical_Device_Image_Format_Info2_T;
    type Queue_Family_Properties2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4572,6 +4584,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Queue_Family_Properties2_KHR_T is Queue_Family_Properties2_T;
    type Sparse_Image_Format_Properties2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4579,6 +4592,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Sparse_Image_Format_Properties2_KHR_T is Sparse_Image_Format_Properties2_T;
    type Physical_Device_Sparse_Image_Format_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4590,6 +4604,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Sparse_Image_Format_Info2_KHR_T is Physical_Device_Sparse_Image_Format_Info2_T;
    type Physical_Device_Push_Descriptor_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4597,6 +4612,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Push_Descriptor_Properties_KHR_T is Physical_Device_Push_Descriptor_Properties_T;
    type Conformance_Version_T is record
       major : Interfaces.Unsigned_8;
       minor : Interfaces.Unsigned_8;
@@ -4605,6 +4621,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Conformance_Version_KHR_T is Conformance_Version_T;
    type Physical_Device_Driver_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4615,6 +4632,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Driver_Properties_KHR_T is Physical_Device_Driver_Properties_T;
    type Present_Regions_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4644,6 +4662,9 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Variable_Pointers_Features_KHR_T is Physical_Device_Variable_Pointers_Features_T;
+   subtype Physical_Device_Variable_Pointer_Features_KHR_T is Physical_Device_Variable_Pointers_Features_T;
+   subtype Physical_Device_Variable_Pointer_Features_T is Physical_Device_Variable_Pointers_Features_T;
    type External_Memory_Properties_T is record
       external_Memory_Features : External_Memory_Feature_Flags_T;
       export_From_Imported_Handle_Types : External_Memory_Handle_Type_Flags_T;
@@ -4651,6 +4672,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype External_Memory_Properties_KHR_T is External_Memory_Properties_T;
    type Physical_Device_External_Image_Format_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4658,6 +4680,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_External_Image_Format_Info_KHR_T is Physical_Device_External_Image_Format_Info_T;
    type External_Image_Format_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4665,6 +4688,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype External_Image_Format_Properties_KHR_T is External_Image_Format_Properties_T;
    type Physical_Device_External_Buffer_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4674,6 +4698,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_External_Buffer_Info_KHR_T is Physical_Device_External_Buffer_Info_T;
    type External_Buffer_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4681,6 +4706,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype External_Buffer_Properties_KHR_T is External_Buffer_Properties_T;
    type Physical_Device_ID_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4692,6 +4718,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_ID_Properties_KHR_T is Physical_Device_ID_Properties_T;
    type External_Memory_Image_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4699,6 +4726,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype External_Memory_Image_Create_Info_KHR_T is External_Memory_Image_Create_Info_T;
    type External_Memory_Buffer_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4706,6 +4734,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype External_Memory_Buffer_Create_Info_KHR_T is External_Memory_Buffer_Create_Info_T;
    type Export_Memory_Allocate_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4713,6 +4742,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Export_Memory_Allocate_Info_KHR_T is Export_Memory_Allocate_Info_T;
    type Memory_Zircon_Handle_Properties_FUCHSIA_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4809,6 +4839,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_External_Semaphore_Info_KHR_T is Physical_Device_External_Semaphore_Info_T;
    type External_Semaphore_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4818,6 +4849,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype External_Semaphore_Properties_KHR_T is External_Semaphore_Properties_T;
    type Export_Semaphore_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4825,6 +4857,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Export_Semaphore_Create_Info_KHR_T is Export_Semaphore_Create_Info_T;
    type D3_D12_Fence_Submit_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4876,6 +4909,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_External_Fence_Info_KHR_T is Physical_Device_External_Fence_Info_T;
    type External_Fence_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4885,6 +4919,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype External_Fence_Properties_KHR_T is External_Fence_Properties_T;
    type Export_Fence_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4892,6 +4927,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Export_Fence_Create_Info_KHR_T is Export_Fence_Create_Info_T;
    type Fence_Get_Win32_Handle_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5004,6 +5040,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Multiview_Features_KHR_T is Physical_Device_Multiview_Features_T;
    type Physical_Device_Multiview_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5012,6 +5049,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Multiview_Properties_KHR_T is Physical_Device_Multiview_Properties_T;
    type Render_Pass_Multiview_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5024,6 +5062,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Render_Pass_Multiview_Create_Info_KHR_T is Render_Pass_Multiview_Create_Info_T;
    type Surface_Capabilities2_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5078,6 +5117,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Group_Properties_KHR_T is Physical_Device_Group_Properties_T;
    type Memory_Allocate_Flags_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5086,6 +5126,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Memory_Allocate_Flags_Info_KHR_T is Memory_Allocate_Flags_Info_T;
    type Bind_Buffer_Memory_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5095,6 +5136,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Bind_Buffer_Memory_Info_KHR_T is Bind_Buffer_Memory_Info_T;
    type Bind_Buffer_Memory_Device_Group_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5103,6 +5145,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Bind_Buffer_Memory_Device_Group_Info_KHR_T is Bind_Buffer_Memory_Device_Group_Info_T;
    type Bind_Image_Memory_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5112,6 +5155,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Bind_Image_Memory_Info_KHR_T is Bind_Image_Memory_Info_T;
    type Bind_Image_Memory_Device_Group_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5122,6 +5166,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Bind_Image_Memory_Device_Group_Info_KHR_T is Bind_Image_Memory_Device_Group_Info_T;
    type Device_Group_Render_Pass_Begin_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5131,6 +5176,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Group_Render_Pass_Begin_Info_KHR_T is Device_Group_Render_Pass_Begin_Info_T;
    type Device_Group_Command_Buffer_Begin_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5138,6 +5184,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Group_Command_Buffer_Begin_Info_KHR_T is Device_Group_Command_Buffer_Begin_Info_T;
    type Device_Group_Submit_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5150,6 +5197,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Group_Submit_Info_KHR_T is Device_Group_Submit_Info_T;
    type Device_Group_Bind_Sparse_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5158,6 +5206,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Group_Bind_Sparse_Info_KHR_T is Device_Group_Bind_Sparse_Info_T;
    type Device_Group_Present_Capabilities_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5209,6 +5258,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Group_Device_Create_Info_KHR_T is Device_Group_Device_Create_Info_T;
    type Device_Group_Swapchain_Create_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5226,6 +5276,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Descriptor_Update_Template_Entry_KHR_T is Descriptor_Update_Template_Entry_T;
    type Descriptor_Update_Template_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5240,6 +5291,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Descriptor_Update_Template_Create_Info_KHR_T is Descriptor_Update_Template_Create_Info_T;
    type XY_Color_EXT_T is record
       x : Interfaces.C.C_float;
       y : Interfaces.C.C_float;
@@ -5550,6 +5602,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Input_Attachment_Aspect_Reference_KHR_T is Input_Attachment_Aspect_Reference_T;
    type Render_Pass_Input_Attachment_Aspect_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5558,6 +5611,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Render_Pass_Input_Attachment_Aspect_Create_Info_KHR_T is Render_Pass_Input_Attachment_Aspect_Create_Info_T;
    type Physical_Device_Surface_Info2_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5653,6 +5707,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device16_Bit_Storage_Features_KHR_T is Physical_Device16_Bit_Storage_Features_T;
    type Physical_Device_Subgroup_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5670,6 +5725,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Subgroup_Extended_Types_Features_KHR_T is Physical_Device_Shader_Subgroup_Extended_Types_Features_T;
    type Buffer_Memory_Requirements_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5677,6 +5733,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Buffer_Memory_Requirements_Info2_KHR_T is Buffer_Memory_Requirements_Info2_T;
    type Device_Buffer_Memory_Requirements_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5684,6 +5741,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Buffer_Memory_Requirements_KHR_T is Device_Buffer_Memory_Requirements_T;
    type Image_Memory_Requirements_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5691,6 +5749,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Memory_Requirements_Info2_KHR_T is Image_Memory_Requirements_Info2_T;
    type Image_Sparse_Memory_Requirements_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5698,6 +5757,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Sparse_Memory_Requirements_Info2_KHR_T is Image_Sparse_Memory_Requirements_Info2_T;
    type Device_Image_Memory_Requirements_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5706,6 +5766,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Image_Memory_Requirements_KHR_T is Device_Image_Memory_Requirements_T;
    type Memory_Requirements2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5713,6 +5774,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Memory_Requirements2_KHR_T is Memory_Requirements2_T;
    type Sparse_Image_Memory_Requirements2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5720,6 +5782,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Sparse_Image_Memory_Requirements2_KHR_T is Sparse_Image_Memory_Requirements2_T;
    type Physical_Device_Point_Clipping_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5727,6 +5790,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Point_Clipping_Properties_KHR_T is Physical_Device_Point_Clipping_Properties_T;
    type Memory_Dedicated_Requirements_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5735,6 +5799,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Memory_Dedicated_Requirements_KHR_T is Memory_Dedicated_Requirements_T;
    type Memory_Dedicated_Allocate_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5743,6 +5808,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Memory_Dedicated_Allocate_Info_KHR_T is Memory_Dedicated_Allocate_Info_T;
    type Image_View_Usage_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5765,6 +5831,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_View_Usage_Create_Info_KHR_T is Image_View_Usage_Create_Info_T;
    type Pipeline_Tessellation_Domain_Origin_State_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5772,6 +5839,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Tessellation_Domain_Origin_State_Create_Info_KHR_T is Pipeline_Tessellation_Domain_Origin_State_Create_Info_T;
    type Sampler_Ycbcr_Conversion_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5779,6 +5847,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Sampler_Ycbcr_Conversion_Info_KHR_T is Sampler_Ycbcr_Conversion_Info_T;
    type Sampler_Ycbcr_Conversion_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5793,6 +5862,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Sampler_Ycbcr_Conversion_Create_Info_KHR_T is Sampler_Ycbcr_Conversion_Create_Info_T;
    type Bind_Image_Plane_Memory_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5800,6 +5870,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Bind_Image_Plane_Memory_Info_KHR_T is Bind_Image_Plane_Memory_Info_T;
    type Image_Plane_Memory_Requirements_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5807,6 +5878,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Plane_Memory_Requirements_Info_KHR_T is Image_Plane_Memory_Requirements_Info_T;
    type Physical_Device_Sampler_Ycbcr_Conversion_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5814,6 +5886,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Sampler_Ycbcr_Conversion_Features_KHR_T is Physical_Device_Sampler_Ycbcr_Conversion_Features_T;
    type Sampler_Ycbcr_Conversion_Image_Format_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5821,6 +5894,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Sampler_Ycbcr_Conversion_Image_Format_Properties_KHR_T is Sampler_Ycbcr_Conversion_Image_Format_Properties_T;
    type Texture_LOD_Gather_Format_Properties_AMD_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5884,6 +5958,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Sampler_Filter_Minmax_Properties_EXT_T is Physical_Device_Sampler_Filter_Minmax_Properties_T;
    type Sample_Location_EXT_T is record
       x : Interfaces.C.C_float;
       y : Interfaces.C.C_float;
@@ -5955,6 +6030,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Sampler_Reduction_Mode_Create_Info_EXT_T is Sampler_Reduction_Mode_Create_Info_T;
    type Physical_Device_Blend_Operation_Advanced_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -5998,6 +6074,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Inline_Uniform_Block_Features_EXT_T is Physical_Device_Inline_Uniform_Block_Features_T;
    type Physical_Device_Inline_Uniform_Block_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6009,6 +6086,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Inline_Uniform_Block_Properties_EXT_T is Physical_Device_Inline_Uniform_Block_Properties_T;
    type Write_Descriptor_Set_Inline_Uniform_Block_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6017,6 +6095,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Write_Descriptor_Set_Inline_Uniform_Block_EXT_T is Write_Descriptor_Set_Inline_Uniform_Block_T;
    type Descriptor_Pool_Inline_Uniform_Block_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6024,6 +6103,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Descriptor_Pool_Inline_Uniform_Block_Create_Info_EXT_T is Descriptor_Pool_Inline_Uniform_Block_Create_Info_T;
    type Pipeline_Coverage_Modulation_State_Create_Info_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6043,6 +6123,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Format_List_Create_Info_KHR_T is Image_Format_List_Create_Info_T;
    type Validation_Cache_Create_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6067,6 +6148,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Maintenance3_Properties_KHR_T is Physical_Device_Maintenance3_Properties_T;
    type Physical_Device_Maintenance4_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6074,6 +6156,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Maintenance4_Features_KHR_T is Physical_Device_Maintenance4_Features_T;
    type Physical_Device_Maintenance4_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6081,6 +6164,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Maintenance4_Properties_KHR_T is Physical_Device_Maintenance4_Properties_T;
    type Physical_Device_Maintenance5_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6088,6 +6172,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Maintenance5_Features_KHR_T is Physical_Device_Maintenance5_Features_T;
    type Physical_Device_Maintenance5_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6100,6 +6185,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Maintenance5_Properties_KHR_T is Physical_Device_Maintenance5_Properties_T;
    type Physical_Device_Maintenance6_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6107,6 +6193,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Maintenance6_Features_KHR_T is Physical_Device_Maintenance6_Features_T;
    type Physical_Device_Maintenance6_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6116,6 +6203,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Maintenance6_Properties_KHR_T is Physical_Device_Maintenance6_Properties_T;
    type Physical_Device_Maintenance7_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6225,6 +6313,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Rendering_Area_Info_KHR_T is Rendering_Area_Info_T;
    type Descriptor_Set_Layout_Support_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6232,6 +6321,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Descriptor_Set_Layout_Support_KHR_T is Descriptor_Set_Layout_Support_T;
    type Physical_Device_Shader_Draw_Parameters_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6239,6 +6329,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Draw_Parameter_Features_T is Physical_Device_Shader_Draw_Parameters_Features_T;
    type Physical_Device_Shader_Float16_Int8_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6247,6 +6338,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Float16_Int8_Features_KHR_T is Physical_Device_Shader_Float16_Int8_Features_T;
+   subtype Physical_Device_Float16_Int8_Features_KHR_T is Physical_Device_Shader_Float16_Int8_Features_T;
    type Physical_Device_Float_Controls_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6270,6 +6363,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Float_Controls_Properties_KHR_T is Physical_Device_Float_Controls_Properties_T;
    type Physical_Device_Host_Query_Reset_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6277,6 +6371,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Host_Query_Reset_Features_EXT_T is Physical_Device_Host_Query_Reset_Features_T;
    type Native_Buffer_Usage2_ANDROID_T is record
       consumer : Interfaces.Unsigned_64;
       producer : Interfaces.Unsigned_64;
@@ -6342,6 +6437,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Queue_Global_Priority_Create_Info_KHR_T is Device_Queue_Global_Priority_Create_Info_T;
+   subtype Device_Queue_Global_Priority_Create_Info_EXT_T is Device_Queue_Global_Priority_Create_Info_T;
    type Physical_Device_Global_Priority_Query_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6349,6 +6446,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Global_Priority_Query_Features_KHR_T is Physical_Device_Global_Priority_Query_Features_T;
+   subtype Physical_Device_Global_Priority_Query_Features_EXT_T is Physical_Device_Global_Priority_Query_Features_T;
    type Queue_Family_Global_Priority_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6357,6 +6456,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Queue_Family_Global_Priority_Properties_KHR_T is Queue_Family_Global_Priority_Properties_T;
+   subtype Queue_Family_Global_Priority_Properties_EXT_T is Queue_Family_Global_Priority_Properties_T;
    type Debug_Utils_Object_Name_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6485,6 +6586,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Calibrated_Timestamp_Info_EXT_T is Calibrated_Timestamp_Info_KHR_T;
    type Physical_Device_Shader_Core_Properties_AMD_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6548,6 +6650,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Descriptor_Indexing_Features_EXT_T is Physical_Device_Descriptor_Indexing_Features_T;
    type Physical_Device_Descriptor_Indexing_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6577,6 +6680,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Descriptor_Indexing_Properties_EXT_T is Physical_Device_Descriptor_Indexing_Properties_T;
    type Descriptor_Set_Layout_Binding_Flags_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6585,6 +6689,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Descriptor_Set_Layout_Binding_Flags_Create_Info_EXT_T is Descriptor_Set_Layout_Binding_Flags_Create_Info_T;
    type Descriptor_Set_Variable_Descriptor_Count_Allocate_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6593,6 +6698,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Descriptor_Set_Variable_Descriptor_Count_Allocate_Info_EXT_T is Descriptor_Set_Variable_Descriptor_Count_Allocate_Info_T;
    type Descriptor_Set_Variable_Descriptor_Count_Layout_Support_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6600,6 +6706,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Descriptor_Set_Variable_Descriptor_Count_Layout_Support_EXT_T is Descriptor_Set_Variable_Descriptor_Count_Layout_Support_T;
    type Attachment_Description2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6615,6 +6722,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Attachment_Description2_KHR_T is Attachment_Description2_T;
    type Attachment_Reference2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6624,6 +6732,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Attachment_Reference2_KHR_T is Attachment_Reference2_T;
    type Subpass_Description2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6641,6 +6750,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Subpass_Description2_KHR_T is Subpass_Description2_T;
    type Subpass_Dependency2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6655,6 +6765,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Subpass_Dependency2_KHR_T is Subpass_Dependency2_T;
    type Render_Pass_Create_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6670,6 +6781,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Render_Pass_Create_Info2_KHR_T is Render_Pass_Create_Info2_T;
    type Subpass_Begin_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6677,12 +6789,14 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Subpass_Begin_Info_KHR_T is Subpass_Begin_Info_T;
    type Subpass_End_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
    end record
      with Convention => C;
 
+   subtype Subpass_End_Info_KHR_T is Subpass_End_Info_T;
    type Physical_Device_Timeline_Semaphore_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6690,6 +6804,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Timeline_Semaphore_Features_KHR_T is Physical_Device_Timeline_Semaphore_Features_T;
    type Physical_Device_Timeline_Semaphore_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6697,6 +6812,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Timeline_Semaphore_Properties_KHR_T is Physical_Device_Timeline_Semaphore_Properties_T;
    type Semaphore_Type_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6705,6 +6821,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Semaphore_Type_Create_Info_KHR_T is Semaphore_Type_Create_Info_T;
    type Timeline_Semaphore_Submit_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6715,6 +6832,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Timeline_Semaphore_Submit_Info_KHR_T is Timeline_Semaphore_Submit_Info_T;
    type Semaphore_Wait_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6725,6 +6843,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Semaphore_Wait_Info_KHR_T is Semaphore_Wait_Info_T;
    type Semaphore_Signal_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6733,12 +6852,15 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Semaphore_Signal_Info_KHR_T is Semaphore_Signal_Info_T;
    type Vertex_Input_Binding_Divisor_Description_T is record
       binding : Interfaces.Unsigned_32;
       divisor : Interfaces.Unsigned_32;
    end record
      with Convention => C;
 
+   subtype Vertex_Input_Binding_Divisor_Description_KHR_T is Vertex_Input_Binding_Divisor_Description_T;
+   subtype Vertex_Input_Binding_Divisor_Description_EXT_T is Vertex_Input_Binding_Divisor_Description_T;
    type Pipeline_Vertex_Input_Divisor_State_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6747,6 +6869,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Vertex_Input_Divisor_State_Create_Info_KHR_T is Pipeline_Vertex_Input_Divisor_State_Create_Info_T;
+   subtype Pipeline_Vertex_Input_Divisor_State_Create_Info_EXT_T is Pipeline_Vertex_Input_Divisor_State_Create_Info_T;
    type Physical_Device_Vertex_Attribute_Divisor_Properties_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6762,6 +6886,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Vertex_Attribute_Divisor_Properties_KHR_T is Physical_Device_Vertex_Attribute_Divisor_Properties_T;
    type Physical_Device_PCI_Bus_Info_Properties_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6838,6 +6963,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device8_Bit_Storage_Features_KHR_T is Physical_Device8_Bit_Storage_Features_T;
    type Physical_Device_Conditional_Rendering_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6855,6 +6981,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Vulkan_Memory_Model_Features_KHR_T is Physical_Device_Vulkan_Memory_Model_Features_T;
    type Physical_Device_Shader_Atomic_Int64_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6863,6 +6990,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Atomic_Int64_Features_KHR_T is Physical_Device_Shader_Atomic_Int64_Features_T;
    type Physical_Device_Shader_Atomic_Float_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6907,6 +7035,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Vertex_Attribute_Divisor_Features_KHR_T is Physical_Device_Vertex_Attribute_Divisor_Features_T;
+   subtype Physical_Device_Vertex_Attribute_Divisor_Features_EXT_T is Physical_Device_Vertex_Attribute_Divisor_Features_T;
    type Queue_Family_Checkpoint_Properties_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6932,6 +7062,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Depth_Stencil_Resolve_Properties_KHR_T is Physical_Device_Depth_Stencil_Resolve_Properties_T;
    type Subpass_Description_Depth_Stencil_Resolve_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6941,6 +7072,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Subpass_Description_Depth_Stencil_Resolve_KHR_T is Subpass_Description_Depth_Stencil_Resolve_T;
    type Image_View_ASTC_Decode_Mode_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7031,6 +7163,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Compute_Shader_Derivatives_Features_NV_T is Physical_Device_Compute_Shader_Derivatives_Features_KHR_T;
    type Physical_Device_Compute_Shader_Derivatives_Properties_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7074,6 +7207,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Copy_Memory_Indirect_Properties_NV_T is Physical_Device_Copy_Memory_Indirect_Properties_KHR_T;
    type Physical_Device_Memory_Decompression_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7081,6 +7215,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Memory_Decompression_Features_NV_T is Physical_Device_Memory_Decompression_Features_EXT_T;
    type Physical_Device_Memory_Decompression_Properties_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7089,6 +7224,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Memory_Decompression_Properties_NV_T is Physical_Device_Memory_Decompression_Properties_EXT_T;
    type Shading_Rate_Palette_NV_T is record
       shading_Rate_Palette_Entry_Count : Interfaces.Unsigned_32;
       p_Shading_Rate_Palette_Entries : System.Address;
@@ -7537,6 +7673,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Stencil_Usage_Create_Info_EXT_T is Image_Stencil_Usage_Create_Info_T;
    type Image_Stencil_Usage2_Create_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7574,6 +7711,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Fragment_Density_Map_Offset_Features_QCOM_T is Physical_Device_Fragment_Density_Map_Offset_Features_EXT_T;
    type Physical_Device_Fragment_Density_Map_Properties_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7600,6 +7738,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Fragment_Density_Map_Offset_Properties_QCOM_T is Physical_Device_Fragment_Density_Map_Offset_Properties_EXT_T;
    type Render_Pass_Fragment_Density_Map_Create_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7615,6 +7754,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Subpass_Fragment_Density_Map_Offset_End_Info_QCOM_T is Render_Pass_Fragment_Density_Map_Offset_End_Info_EXT_T;
    type Physical_Device_Scalar_Block_Layout_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7622,6 +7762,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Scalar_Block_Layout_Features_EXT_T is Physical_Device_Scalar_Block_Layout_Features_T;
    type Surface_Protected_Capabilities_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7636,6 +7777,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Uniform_Buffer_Standard_Layout_Features_KHR_T is Physical_Device_Uniform_Buffer_Standard_Layout_Features_T;
    type Physical_Device_Depth_Clip_Enable_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7689,6 +7831,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Buffer_Device_Address_Features_KHR_T is Physical_Device_Buffer_Device_Address_Features_T;
    type Physical_Device_Buffer_Device_Address_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7698,6 +7841,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Buffer_Address_Features_EXT_T is Physical_Device_Buffer_Device_Address_Features_EXT_T;
    type Buffer_Device_Address_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7705,6 +7849,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Buffer_Device_Address_Info_KHR_T is Buffer_Device_Address_Info_T;
+   subtype Buffer_Device_Address_Info_EXT_T is Buffer_Device_Address_Info_T;
    type Buffer_Opaque_Capture_Address_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7712,6 +7858,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Buffer_Opaque_Capture_Address_Create_Info_KHR_T is Buffer_Opaque_Capture_Address_Create_Info_T;
    type Buffer_Device_Address_Create_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7741,6 +7888,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Imageless_Framebuffer_Features_KHR_T is Physical_Device_Imageless_Framebuffer_Features_T;
    type Framebuffer_Attachments_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7749,6 +7897,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Framebuffer_Attachments_Create_Info_KHR_T is Framebuffer_Attachments_Create_Info_T;
    type Framebuffer_Attachment_Image_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7762,6 +7911,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Framebuffer_Attachment_Image_Info_KHR_T is Framebuffer_Attachment_Image_Info_T;
    type Render_Pass_Attachment_Begin_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7770,6 +7920,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Render_Pass_Attachment_Begin_Info_KHR_T is Render_Pass_Attachment_Begin_Info_T;
    type Physical_Device_Texture_Compression_ASTCHDR_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7777,6 +7928,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Texture_Compression_ASTCHDR_Features_EXT_T is Physical_Device_Texture_Compression_ASTCHDR_Features_T;
    type Physical_Device_Cooperative_Matrix_Features_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7822,6 +7974,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Creation_Feedback_EXT_T is Pipeline_Creation_Feedback_T;
    type Pipeline_Creation_Feedback_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7831,6 +7984,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Creation_Feedback_Create_Info_EXT_T is Pipeline_Creation_Feedback_Create_Info_T;
    type Surface_Full_Screen_Exclusive_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8025,6 +8179,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Query_Pool_Create_Info_INTEL_T is Query_Pool_Performance_Query_Create_Info_INTEL_T;
    type Performance_Marker_Info_INTEL_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8070,6 +8225,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Index_Type_Uint8_Features_KHR_T is Physical_Device_Index_Type_Uint8_Features_T;
+   subtype Physical_Device_Index_Type_Uint8_Features_EXT_T is Physical_Device_Index_Type_Uint8_Features_T;
    type Physical_Device_Shader_SM_Builtins_Properties_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8101,6 +8258,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Separate_Depth_Stencil_Layouts_Features_KHR_T is Physical_Device_Separate_Depth_Stencil_Layouts_Features_T;
    type Attachment_Reference_Stencil_Layout_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8116,6 +8274,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Attachment_Reference_Stencil_Layout_KHR_T is Attachment_Reference_Stencil_Layout_T;
    type Attachment_Description_Stencil_Layout_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8124,6 +8283,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Attachment_Description_Stencil_Layout_KHR_T is Attachment_Description_Stencil_Layout_T;
    type Physical_Device_Pipeline_Executable_Properties_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8138,6 +8298,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Info_EXT_T is Pipeline_Info_KHR_T;
    type Pipeline_Executable_Properties_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8198,6 +8359,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Demote_To_Helper_Invocation_Features_EXT_T is Physical_Device_Shader_Demote_To_Helper_Invocation_Features_T;
    type Physical_Device_Texel_Buffer_Alignment_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8215,6 +8377,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Texel_Buffer_Alignment_Properties_EXT_T is Physical_Device_Texel_Buffer_Alignment_Properties_T;
    type Physical_Device_Subgroup_Size_Control_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8223,6 +8386,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Subgroup_Size_Control_Features_EXT_T is Physical_Device_Subgroup_Size_Control_Features_T;
    type Physical_Device_Subgroup_Size_Control_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8233,6 +8397,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Subgroup_Size_Control_Properties_EXT_T is Physical_Device_Subgroup_Size_Control_Properties_T;
    type Pipeline_Shader_Stage_Required_Subgroup_Size_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8240,6 +8405,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Shader_Stage_Required_Subgroup_Size_Create_Info_EXT_T is Pipeline_Shader_Stage_Required_Subgroup_Size_Create_Info_T;
+   subtype Shader_Required_Subgroup_Size_Create_Info_EXT_T is Pipeline_Shader_Stage_Required_Subgroup_Size_Create_Info_T;
    type Subpass_Shading_Pipeline_Create_Info_HUAWEI_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8272,6 +8439,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Memory_Opaque_Capture_Address_Allocate_Info_KHR_T is Memory_Opaque_Capture_Address_Allocate_Info_T;
    type Device_Memory_Opaque_Capture_Address_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8279,6 +8447,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Memory_Opaque_Capture_Address_Info_KHR_T is Device_Memory_Opaque_Capture_Address_Info_T;
    type Physical_Device_Line_Rasterization_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8291,6 +8460,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Line_Rasterization_Features_KHR_T is Physical_Device_Line_Rasterization_Features_T;
+   subtype Physical_Device_Line_Rasterization_Features_EXT_T is Physical_Device_Line_Rasterization_Features_T;
    type Physical_Device_Line_Rasterization_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8298,6 +8469,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Line_Rasterization_Properties_KHR_T is Physical_Device_Line_Rasterization_Properties_T;
+   subtype Physical_Device_Line_Rasterization_Properties_EXT_T is Physical_Device_Line_Rasterization_Properties_T;
    type Pipeline_Rasterization_Line_State_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8308,6 +8481,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Rasterization_Line_State_Create_Info_KHR_T is Pipeline_Rasterization_Line_State_Create_Info_T;
+   subtype Pipeline_Rasterization_Line_State_Create_Info_EXT_T is Pipeline_Rasterization_Line_State_Create_Info_T;
    type Physical_Device_Pipeline_Creation_Cache_Control_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8315,6 +8490,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Pipeline_Creation_Cache_Control_Features_EXT_T is Physical_Device_Pipeline_Creation_Cache_Control_Features_T;
    type Physical_Device_Vulkan11_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8729,6 +8905,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Tool_Properties_EXT_T is Physical_Device_Tool_Properties_T;
    type Sampler_Custom_Border_Color_Create_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8925,11 +9102,13 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Aabb_Positions_NV_T is Aabb_Positions_KHR_T;
    type Transform_Matrix_KHR_T is record
       matrix : Arr_C_float_3x4;
    end record
      with Convention => C;
 
+   subtype Transform_Matrix_NV_T is Transform_Matrix_KHR_T;
    type Acceleration_Structure_Device_Address_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9225,6 +9404,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Zero_Initialize_Workgroup_Memory_Features_KHR_T is Physical_Device_Zero_Initialize_Workgroup_Memory_Features_T;
    type Physical_Device_Shader_Subgroup_Uniform_Control_Flow_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9241,6 +9421,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Robustness2_Features_EXT_T is Physical_Device_Robustness2_Features_KHR_T;
    type Physical_Device_Robustness2_Properties_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9249,6 +9430,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Robustness2_Properties_EXT_T is Physical_Device_Robustness2_Properties_KHR_T;
    type Physical_Device_Image_Robustness_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9256,6 +9438,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Image_Robustness_Features_EXT_T is Physical_Device_Image_Robustness_Features_T;
    type Physical_Device_Workgroup_Memory_Explicit_Layout_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9333,6 +9516,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Buffer_Copy2_KHR_T is Buffer_Copy2_T;
    type Image_Copy2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9344,6 +9528,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Copy2_KHR_T is Image_Copy2_T;
    type Image_Blit2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9354,6 +9539,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Blit2_KHR_T is Image_Blit2_T;
    type Buffer_Image_Copy2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9366,6 +9552,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Buffer_Image_Copy2_KHR_T is Buffer_Image_Copy2_T;
    type Image_Resolve2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9377,6 +9564,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Resolve2_KHR_T is Image_Resolve2_T;
    type Copy_Buffer_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9387,6 +9575,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Copy_Buffer_Info2_KHR_T is Copy_Buffer_Info2_T;
    type Copy_Image_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9399,6 +9588,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Copy_Image_Info2_KHR_T is Copy_Image_Info2_T;
    type Blit_Image_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9412,6 +9602,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Blit_Image_Info2_KHR_T is Blit_Image_Info2_T;
    type Copy_Buffer_To_Image_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9423,6 +9614,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Copy_Buffer_To_Image_Info2_KHR_T is Copy_Buffer_To_Image_Info2_T;
    type Copy_Image_To_Buffer_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9434,6 +9626,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Copy_Image_To_Buffer_Info2_KHR_T is Copy_Image_To_Buffer_Info2_T;
    type Resolve_Image_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9446,6 +9639,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Resolve_Image_Info2_KHR_T is Resolve_Image_Info2_T;
    type Physical_Device_Shader_Image_Atomic_Int64_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9517,6 +9711,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Terminate_Invocation_Features_KHR_T is Physical_Device_Shader_Terminate_Invocation_Features_T;
    type Physical_Device_Fragment_Shading_Rate_Enums_Features_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9594,12 +9789,14 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Mutable_Descriptor_Type_Features_VALVE_T is Physical_Device_Mutable_Descriptor_Type_Features_EXT_T;
    type Mutable_Descriptor_Type_List_EXT_T is record
       descriptor_Type_Count : Interfaces.Unsigned_32;
       p_Descriptor_Types : System.Address;
    end record
      with Convention => C;
 
+   subtype Mutable_Descriptor_Type_List_VALVE_T is Mutable_Descriptor_Type_List_EXT_T;
    type Mutable_Descriptor_Type_Create_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9608,6 +9805,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Mutable_Descriptor_Type_Create_Info_VALVE_T is Mutable_Descriptor_Type_Create_Info_EXT_T;
    type Physical_Device_Depth_Clip_Control_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9931,6 +10129,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Memory_Barrier2_KHR_T is Memory_Barrier2_T;
    type Image_Memory_Barrier2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9947,6 +10146,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Memory_Barrier2_KHR_T is Image_Memory_Barrier2_T;
    type Buffer_Memory_Barrier2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9962,6 +10162,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Buffer_Memory_Barrier2_KHR_T is Buffer_Memory_Barrier2_T;
    type Memory_Barrier_Access_Flags3_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9983,6 +10184,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Dependency_Info_KHR_T is Dependency_Info_T;
    type Semaphore_Submit_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9993,6 +10195,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Semaphore_Submit_Info_KHR_T is Semaphore_Submit_Info_T;
    type Command_Buffer_Submit_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10001,6 +10204,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Command_Buffer_Submit_Info_KHR_T is Command_Buffer_Submit_Info_T;
    type Submit_Info2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10014,6 +10218,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Submit_Info2_KHR_T is Submit_Info2_T;
    type Queue_Family_Checkpoint_Properties2_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10036,6 +10241,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Synchronization2_Features_KHR_T is Physical_Device_Synchronization2_Features_T;
    type Physical_Device_Unified_Image_Layouts_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10051,6 +10257,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Host_Image_Copy_Features_EXT_T is Physical_Device_Host_Image_Copy_Features_T;
    type Physical_Device_Host_Image_Copy_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10063,6 +10270,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Host_Image_Copy_Properties_EXT_T is Physical_Device_Host_Image_Copy_Properties_T;
    type Memory_To_Image_Copy_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10075,6 +10283,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Memory_To_Image_Copy_EXT_T is Memory_To_Image_Copy_T;
    type Image_To_Memory_Copy_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10087,6 +10296,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_To_Memory_Copy_EXT_T is Image_To_Memory_Copy_T;
    type Copy_Memory_To_Image_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10098,6 +10308,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Copy_Memory_To_Image_Info_EXT_T is Copy_Memory_To_Image_Info_T;
    type Copy_Image_To_Memory_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10109,6 +10320,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Copy_Image_To_Memory_Info_EXT_T is Copy_Image_To_Memory_Info_T;
    type Copy_Image_To_Image_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10122,6 +10334,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Copy_Image_To_Image_Info_EXT_T is Copy_Image_To_Image_Info_T;
    type Host_Image_Layout_Transition_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10132,6 +10345,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Host_Image_Layout_Transition_Info_EXT_T is Host_Image_Layout_Transition_Info_T;
    type Subresource_Host_Memcpy_Size_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10139,6 +10353,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Subresource_Host_Memcpy_Size_EXT_T is Subresource_Host_Memcpy_Size_T;
    type Host_Image_Copy_Device_Performance_Query_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10147,6 +10362,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Host_Image_Copy_Device_Performance_Query_EXT_T is Host_Image_Copy_Device_Performance_Query_T;
    type Physical_Device_Vulkan_SC10_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -10316,6 +10532,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Pipeline_Protected_Access_Features_EXT_T is Physical_Device_Pipeline_Protected_Access_Features_T;
    type Queue_Family_Video_Properties_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11464,6 +11681,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Integer_Dot_Product_Features_KHR_T is Physical_Device_Shader_Integer_Dot_Product_Features_T;
    type Physical_Device_Shader_Integer_Dot_Product_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11500,6 +11718,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Integer_Dot_Product_Properties_KHR_T is Physical_Device_Shader_Integer_Dot_Product_Properties_T;
    type Physical_Device_Drm_Properties_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11705,6 +11924,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Format_Properties3_KHR_T is Format_Properties3_T;
    type Format_Properties4_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11754,6 +11974,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Rendering_Create_Info_KHR_T is Pipeline_Rendering_Create_Info_T;
    type Rendering_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11768,12 +11989,14 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Rendering_Info_KHR_T is Rendering_Info_T;
    type Rendering_End_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
    end record
      with Convention => C;
 
+   subtype Rendering_End_Info_EXT_T is Rendering_End_Info_KHR_T;
    type Rendering_Attachment_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11788,6 +12011,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Rendering_Attachment_Info_KHR_T is Rendering_Attachment_Info_T;
    type Rendering_Fragment_Shading_Rate_Attachment_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11812,6 +12036,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Dynamic_Rendering_Features_KHR_T is Physical_Device_Dynamic_Rendering_Features_T;
    type Command_Buffer_Inheritance_Rendering_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11825,6 +12050,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Command_Buffer_Inheritance_Rendering_Info_KHR_T is Command_Buffer_Inheritance_Rendering_Info_T;
    type Attachment_Sample_Count_Info_AMD_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11834,6 +12060,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Attachment_Sample_Count_Info_NV_T is Attachment_Sample_Count_Info_AMD_T;
    type Multiview_Per_View_Attributes_Info_NVX_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11865,6 +12092,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Rasterization_Order_Attachment_Access_Features_ARM_T is Physical_Device_Rasterization_Order_Attachment_Access_Features_EXT_T;
    type Physical_Device_Linear_Color_Attachment_Features_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12047,6 +12275,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Image_Subresource2_KHR_T is Image_Subresource2_T;
+   subtype Image_Subresource2_EXT_T is Image_Subresource2_T;
    type Subresource_Layout2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12054,6 +12284,8 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Subresource_Layout2_KHR_T is Subresource_Layout2_T;
+   subtype Subresource_Layout2_EXT_T is Subresource_Layout2_T;
    type Render_Pass_Creation_Control_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12199,6 +12431,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Micromap_Triangle_EXT_T is Micromap_Triangle_KHR_T;
    type Physical_Device_Opacity_Micromap_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12349,6 +12582,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Pipeline_Robustness_Features_EXT_T is Physical_Device_Pipeline_Robustness_Features_T;
    type Pipeline_Robustness_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12359,6 +12593,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Pipeline_Robustness_Create_Info_EXT_T is Pipeline_Robustness_Create_Info_T;
    type Physical_Device_Pipeline_Robustness_Properties_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12369,6 +12604,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Pipeline_Robustness_Properties_EXT_T is Physical_Device_Pipeline_Robustness_Properties_T;
    type Image_View_Sample_Weight_Create_Info_QCOM_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12582,6 +12818,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Fault_Address_Info_EXT_T is Device_Fault_Address_Info_KHR_T;
    type Device_Fault_Vendor_Info_KHR_T is record
       description : Arr_char_256;
       vendor_Fault_Code : Interfaces.Unsigned_64;
@@ -12589,6 +12826,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Fault_Vendor_Info_EXT_T is Device_Fault_Vendor_Info_KHR_T;
    type Device_Fault_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12643,6 +12881,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Fault_Vendor_Binary_Header_Version_One_EXT_T is Device_Fault_Vendor_Binary_Header_Version_One_KHR_T;
    type Physical_Device_Fault_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12769,6 +13008,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Surface_Present_Mode_EXT_T is Surface_Present_Mode_KHR_T;
    type Surface_Present_Scaling_Capabilities_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12780,6 +13020,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Surface_Present_Scaling_Capabilities_EXT_T is Surface_Present_Scaling_Capabilities_KHR_T;
    type Surface_Present_Mode_Compatibility_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12788,6 +13029,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Surface_Present_Mode_Compatibility_EXT_T is Surface_Present_Mode_Compatibility_KHR_T;
    type Physical_Device_Swapchain_Maintenance1_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12795,6 +13037,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Swapchain_Maintenance1_Features_EXT_T is Physical_Device_Swapchain_Maintenance1_Features_KHR_T;
    type Swapchain_Present_Fence_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12803,6 +13046,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Swapchain_Present_Fence_Info_EXT_T is Swapchain_Present_Fence_Info_KHR_T;
    type Swapchain_Present_Modes_Create_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12811,6 +13055,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Swapchain_Present_Modes_Create_Info_EXT_T is Swapchain_Present_Modes_Create_Info_KHR_T;
    type Swapchain_Present_Mode_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12819,6 +13064,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Swapchain_Present_Mode_Info_EXT_T is Swapchain_Present_Mode_Info_KHR_T;
    type Swapchain_Present_Scaling_Create_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12828,6 +13074,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Swapchain_Present_Scaling_Create_Info_EXT_T is Swapchain_Present_Scaling_Create_Info_KHR_T;
    type Release_Swapchain_Images_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12837,6 +13084,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Release_Swapchain_Images_Info_EXT_T is Release_Swapchain_Images_Info_KHR_T;
    type Physical_Device_Depth_Bias_Control_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12931,6 +13179,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Image_Subresource_Info_KHR_T is Device_Image_Subresource_Info_T;
    type Physical_Device_Shader_Core_Properties_ARM_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12972,6 +13221,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Memory_Map_Info_KHR_T is Memory_Map_Info_T;
    type Memory_Unmap_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -12980,6 +13230,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Memory_Unmap_Info_KHR_T is Memory_Unmap_Info_T;
    type Physical_Device_Shader_Object_Features_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13239,6 +13490,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Bind_Memory_Status_KHR_T is Bind_Memory_Status_T;
    type Bind_Descriptor_Sets_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13252,6 +13504,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Bind_Descriptor_Sets_Info_KHR_T is Bind_Descriptor_Sets_Info_T;
    type Push_Constants_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13263,6 +13516,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Push_Constants_Info_KHR_T is Push_Constants_Info_T;
    type Push_Descriptor_Set_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13274,6 +13528,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Push_Descriptor_Set_Info_KHR_T is Push_Descriptor_Set_Info_T;
    type Push_Descriptor_Set_With_Template_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13284,6 +13539,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Push_Descriptor_Set_With_Template_Info_KHR_T is Push_Descriptor_Set_With_Template_Info_T;
    type Set_Descriptor_Buffer_Offsets_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13627,6 +13883,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Subgroup_Rotate_Features_KHR_T is Physical_Device_Shader_Subgroup_Rotate_Features_T;
    type Physical_Device_Shader_Expect_Assume_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13634,6 +13891,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Expect_Assume_Features_KHR_T is Physical_Device_Shader_Expect_Assume_Features_T;
    type Physical_Device_Shader_Float_Controls2_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13641,6 +13899,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Shader_Float_Controls2_Features_KHR_T is Physical_Device_Shader_Float_Controls2_Features_T;
    type Physical_Device_Dynamic_Rendering_Local_Read_Features_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13648,6 +13907,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Dynamic_Rendering_Local_Read_Features_KHR_T is Physical_Device_Dynamic_Rendering_Local_Read_Features_T;
    type Rendering_Attachment_Location_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13656,6 +13916,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Rendering_Attachment_Location_Info_KHR_T is Rendering_Attachment_Location_Info_T;
    type Rendering_Input_Attachment_Index_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13666,6 +13927,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Rendering_Input_Attachment_Index_Info_KHR_T is Rendering_Input_Attachment_Index_Info_T;
    type Physical_Device_Shader_Quad_Control_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -15056,6 +15318,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Device_Address_Range_EXT_T is Device_Address_Range_KHR_T;
    type Device_Memory_Copy_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -15377,6 +15640,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Properties2_KHR_T is Physical_Device_Properties2_T;
    type Physical_Device_Memory_Properties2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -15384,6 +15648,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Memory_Properties2_KHR_T is Physical_Device_Memory_Properties2_T;
    type Physical_Device_Layered_Api_Vulkan_Properties_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -15391,6 +15656,7 @@ package Vk is
    end record
      with Convention => C;
 
+   subtype Physical_Device_Fragment_Shader_Barycentric_Features_NV_T is Physical_Device_Fragment_Shader_Barycentric_Features_KHR_T;
    type Indirect_Commands_Layout_Token_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -15483,6 +15749,25 @@ package Vk is
       p_Format_Constraints : System.Address;
       buffer_Collection_Constraints : Buffer_Collection_Constraints_Info_FUCHSIA_T;
       flags : Image_Constraints_Info_Flags_FUCHSIA_T;
+   end record
+     with Convention => C;
+
+   subtype Physical_Device_Depth_Clamp_Zero_One_Features_EXT_T is Physical_Device_Depth_Clamp_Zero_One_Features_KHR_T;
+   subtype Physical_Device_Present_Mode_Fifo_Latest_Ready_Features_EXT_T is Physical_Device_Present_Mode_Fifo_Latest_Ready_Features_KHR_T;
+   type Texel_Buffer_Descriptor_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      format : Format_T;
+      address_Range : Device_Address_Range_EXT_T;
+   end record
+     with Convention => C;
+
+   type Bind_Heap_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      heap_Range : Device_Address_Range_EXT_T;
+      reserved_Range_Offset : Interfaces.Unsigned_64;
+      reserved_Range_Size : Interfaces.Unsigned_64;
    end record
      with Convention => C;
 
