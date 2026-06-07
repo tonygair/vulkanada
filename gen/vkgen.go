@@ -228,6 +228,9 @@ func mapType(cType, text, enumDim string, known map[string]string) (string, bool
 	if a, ok := known[cType]; ok {
 		return a, true
 	}
+	if strings.HasPrefix(cType, "PFN_") {
+		return "System.Address", true // C function pointer -> opaque address
+	}
 	return "", false // unknown by-value type
 }
 
@@ -650,6 +653,9 @@ func main() {
 	for _, t := range reg.Types.Type {
 		if (t.Category == "struct" || t.Category == "union") && t.Name() != "" && !emittedS[t.Name()] {
 			structsDeferred++
+			if os.Getenv("VKGEN_DIAG") != "" {
+				fmt.Fprintln(os.Stderr, "DEFER", t.Name())
+			}
 		}
 	}
 

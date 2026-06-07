@@ -2570,6 +2570,16 @@ package Vk is
    end record
      with Convention => C;
 
+   type Allocation_Callbacks_T is record
+      p_User_Data : System.Address;
+      pfn_Allocation : System.Address;
+      pfn_Reallocation : System.Address;
+      pfn_Free : System.Address;
+      pfn_Internal_Allocation : System.Address;
+      pfn_Internal_Free : System.Address;
+   end record
+     with Convention => C;
+
    type Device_Queue_Create_Info_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -4040,6 +4050,15 @@ package Vk is
       p_Swapchains : System.Address;
       p_Image_Indices : System.Address;
       p_Results : System.Address;
+   end record
+     with Convention => C;
+
+   type Debug_Report_Callback_Create_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      flags : Debug_Report_Flags_EXT_T;
+      pfn_Callback : System.Address;
+      p_User_Data : System.Address;
    end record
      with Convention => C;
 
@@ -6366,6 +6385,17 @@ package Vk is
    end record
      with Convention => C;
 
+   type Debug_Utils_Messenger_Create_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      flags : Debug_Utils_Messenger_Create_Flags_EXT_T;
+      message_Severity : Debug_Utils_Message_Severity_Flags_EXT_T;
+      message_Type : Debug_Utils_Message_Type_Flags_EXT_T;
+      pfn_User_Callback : System.Address;
+      p_User_Data : System.Address;
+   end record
+     with Convention => C;
+
    type Debug_Utils_Messenger_Callback_Data_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -6386,6 +6416,15 @@ package Vk is
       s_Type : Structure_Type_T;
       p_Next : System.Address;
       device_Memory_Report : Interfaces.Unsigned_32;
+   end record
+     with Convention => C;
+
+   type Device_Device_Memory_Report_Create_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      flags : Device_Memory_Report_Flags_EXT_T;
+      pfn_User_Callback : System.Address;
+      p_User_Data : System.Address;
    end record
      with Convention => C;
 
@@ -8667,6 +8706,15 @@ package Vk is
       p_Next : System.Address;
       fault_Level : Fault_Level_T;
       fault_Type : Fault_Type_T;
+   end record
+     with Convention => C;
+
+   type Fault_Callback_Info_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      fault_Count : Interfaces.Unsigned_32;
+      p_Faults : System.Address;
+      pfn_Fault_Callback : System.Address;
    end record
      with Convention => C;
 
@@ -12844,6 +12892,14 @@ package Vk is
    end record
      with Convention => C;
 
+   type Direct_Driver_Loading_Info_LUNARG_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      flags : Direct_Driver_Loading_Flags_LUNARG_T;
+      pfn_Get_Instance_Proc_Addr : System.Address;
+   end record
+     with Convention => C;
+
    type Direct_Driver_Loading_List_LUNARG_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -15450,6 +15506,16 @@ package Vk is
       p_Physical_Device_Count : System.Address;
       p_Physical_Devices : System.Address) return Result_T
      with Import, Convention => C, External_Name => "vkEnumeratePhysicalDevices";
+
+   function Get_Device_Proc_Addr
+     (device : Device_T;
+      p_Name : System.Address) return System.Address
+     with Import, Convention => C, External_Name => "vkGetDeviceProcAddr";
+
+   function Get_Instance_Proc_Addr
+     (instance : Instance_T;
+      p_Name : System.Address) return System.Address
+     with Import, Convention => C, External_Name => "vkGetInstanceProcAddr";
 
    procedure Get_Physical_Device_Properties
      (physical_Device : Physical_Device_T;
