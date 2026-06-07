@@ -260,6 +260,19 @@ func extractBracketNums(s string) []string {
 	return out
 }
 
+// bitfieldWidth returns the bit width of a C bitfield member ("...:8" -> 8).
+func bitfieldWidth(text string) (int, bool) {
+	i := strings.LastIndex(text, ":")
+	if i < 0 {
+		return 0, false
+	}
+	n, err := strconv.Atoi(strings.TrimSpace(text[i+1:]))
+	if err != nil || n < 1 || n > 64 {
+		return 0, false
+	}
+	return n, true
+}
+
 // arrayComponent resolves a fixed-array member to (elemType, dimension sizes).
 func arrayComponent(m Member, known, constants map[string]string, isStruct, isUnion map[string]bool) (string, []int, bool, bool) {
 	var elem string
@@ -512,18 +525,82 @@ func main() {
 		}
 	}
 
-	// Structs: render those whose members all resolve, in by-value dependency
-	// order (a struct embedding another by value must follow it).
-	section("Structs")
-	render := func(t TypeDef) (string, []string, bool) {
-		var fields, deps []string
-		seenF := map[string]bool{}
+	// Bitfield component types: one modular type per distinct C bitfield width,
+	// so each packed field's component is exactly that many bits.
+	var bitWidths []int
+	bwSeen := map[int]bool{}
+	for _, t := range reg.Types.Type {
+		if t.Category != "struct" {
+			continue
+		}
 		for _, m := range t.Members {
 			if !appliesToVulkan(m.Api) {
 				continue
 			}
+			if w, ok := bitfieldWidth(m.Text); ok && !bwSeen[w] {
+				bwSeen[w] = true
+				bitWidths = append(bitWidths, w)
+			}
+		}
+	}
+	if len(bitWidths) > 0 {
+		section("Bitfield component types")
+		for _, w := range bitWidths {
+			b.WriteString(fmt.Sprintf("   type Bits_%d is mod 2**%d with Size => %d;\n", w, w, w))
+		}
+	}
+
+	// Structs: render those whose members all resolve, in by-value dependency
+	// order (a struct embedding another by value must follow it).
+	section("Structs")
+	render := func(t TypeDef) (string, []string, bool) {
+		var fields, deps, prefix []string
+		seenF := map[string]bool{}
+		var ms []Member
+		for _, m := range t.Members {
+			if appliesToVulkan(m.Api) {
+				ms = append(ms, m)
+			}
+		}
+		bfGroup := 0
+		i := 0
+		for i < len(ms) {
+			m := ms[i]
+			// Bitfield run -> a 32-bit sub-record with a representation clause, so
+			// the parent lays out naturally (no hand-computed offsets).
+			if _, isBf := bitfieldWidth(m.Text); isBf {
+				const wordBits = 32
+				var comps, repLines []string
+				bit := 0
+				for i < len(ms) {
+					mm := ms[i]
+					w, bf := bitfieldWidth(mm.Text)
+					if !bf || bit+w > wordBits {
+						break
+					}
+					fn := adaIdent(mm.Name)
+					if !seenF[strings.ToLower(fn)] {
+						seenF[strings.ToLower(fn)] = true
+						comps = append(comps, fmt.Sprintf("      %s : Bits_%d;", fn, w))
+						repLines = append(repLines, fmt.Sprintf("      %s at 0 range %d .. %d;", fn, bit, bit+w-1))
+					}
+					bit += w
+					i++
+				}
+				if len(comps) == 0 {
+					continue
+				}
+				bfGroup++
+				sub := fmt.Sprintf("%s_Bits_%d", adaType(t.Name()), bfGroup)
+				prefix = append(prefix, fmt.Sprintf(
+					"   type %s is record\n%s\n   end record\n     with Convention => C;\n   for %s use record\n%s\n   end record;\n   for %s'Size use %d;\n\n",
+					sub, strings.Join(comps, "\n"), sub, strings.Join(repLines, "\n"), sub, wordBits))
+				fields = append(fields, fmt.Sprintf("      bitfields_%d : %s;", bfGroup, sub))
+				continue
+			}
 			fn := adaIdent(m.Name)
 			if seenF[strings.ToLower(fn)] {
+				i++
 				continue // duplicate component name within this struct
 			}
 			seenF[strings.ToLower(fn)] = true
@@ -536,6 +613,7 @@ func main() {
 					deps = append(deps, m.Type) // element type must be emitted first
 				}
 				fields = append(fields, fmt.Sprintf("      %s : %s;", fn, arrayName(elem, sizes, composite, m.Type)))
+				i++
 				continue
 			}
 			mt, ok := memberType(m, known)
@@ -546,11 +624,12 @@ func main() {
 				deps = append(deps, m.Type)
 			}
 			fields = append(fields, fmt.Sprintf("      %s : %s;", fn, mt))
+			i++
 		}
 		if len(fields) == 0 {
 			return "", nil, false
 		}
-		body := fmt.Sprintf("   type %s is record\n%s\n   end record\n     with Convention => C;\n\n",
+		body := strings.Join(prefix, "") + fmt.Sprintf("   type %s is record\n%s\n   end record\n     with Convention => C;\n\n",
 			adaType(t.Name()), strings.Join(fields, "\n"))
 		return body, deps, true
 	}

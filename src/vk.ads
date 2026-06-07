@@ -2474,6 +2474,17 @@ package Vk is
      with Convention => C;
 
    ----------------------------------------------------------------
+   --  Bitfield component types
+   ----------------------------------------------------------------
+   type Bits_24 is mod 2**24 with Size => 24;
+   type Bits_5 is mod 2**5 with Size => 5;
+   type Bits_3 is mod 2**3 with Size => 3;
+   type Bits_9 is mod 2**9 with Size => 9;
+   type Bits_6 is mod 2**6 with Size => 6;
+   type Bits_4 is mod 2**4 with Size => 4;
+   type Bits_8 is mod 2**8 with Size => 8;
+
+   ----------------------------------------------------------------
    --  Structs
    ----------------------------------------------------------------
    type Base_Out_Structure_T is record
@@ -4340,6 +4351,24 @@ package Vk is
    end record
      with Convention => C;
 
+   type Cluster_Acceleration_Structure_Geometry_Index_And_Geometry_Flags_NV_T_Bits_1 is record
+      geometry_Index : Bits_24;
+      reserved : Bits_5;
+      geometry_Flags : Bits_3;
+   end record
+     with Convention => C;
+   for Cluster_Acceleration_Structure_Geometry_Index_And_Geometry_Flags_NV_T_Bits_1 use record
+      geometry_Index at 0 range 0 .. 23;
+      reserved at 0 range 24 .. 28;
+      geometry_Flags at 0 range 29 .. 31;
+   end record;
+   for Cluster_Acceleration_Structure_Geometry_Index_And_Geometry_Flags_NV_T_Bits_1'Size use 32;
+
+   type Cluster_Acceleration_Structure_Geometry_Index_And_Geometry_Flags_NV_T is record
+      bitfields_1 : Cluster_Acceleration_Structure_Geometry_Index_And_Geometry_Flags_NV_T_Bits_1;
+   end record
+     with Convention => C;
+
    type Cluster_Acceleration_Structure_Move_Objects_Info_NV_T is record
       src_Acceleration_Structure : Interfaces.Unsigned_64;
    end record
@@ -4354,6 +4383,94 @@ package Vk is
 
    type Cluster_Acceleration_Structure_Get_Template_Indices_Info_NV_T is record
       cluster_Template_Address : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   type Cluster_Acceleration_Structure_Build_Triangle_Cluster_Info_NV_T_Bits_1 is record
+      triangle_Count : Bits_9;
+      vertex_Count : Bits_9;
+      position_Truncate_Bit_Count : Bits_6;
+      index_Type : Bits_4;
+      opacity_Micromap_Index_Type : Bits_4;
+   end record
+     with Convention => C;
+   for Cluster_Acceleration_Structure_Build_Triangle_Cluster_Info_NV_T_Bits_1 use record
+      triangle_Count at 0 range 0 .. 8;
+      vertex_Count at 0 range 9 .. 17;
+      position_Truncate_Bit_Count at 0 range 18 .. 23;
+      index_Type at 0 range 24 .. 27;
+      opacity_Micromap_Index_Type at 0 range 28 .. 31;
+   end record;
+   for Cluster_Acceleration_Structure_Build_Triangle_Cluster_Info_NV_T_Bits_1'Size use 32;
+
+   type Cluster_Acceleration_Structure_Build_Triangle_Cluster_Info_NV_T is record
+      cluster_ID : Interfaces.Unsigned_32;
+      cluster_Flags : Cluster_Acceleration_Structure_Cluster_Flags_NV_T;
+      bitfields_1 : Cluster_Acceleration_Structure_Build_Triangle_Cluster_Info_NV_T_Bits_1;
+      base_Geometry_Index_And_Geometry_Flags : Cluster_Acceleration_Structure_Geometry_Index_And_Geometry_Flags_NV_T;
+      index_Buffer_Stride : Interfaces.Unsigned_16;
+      vertex_Buffer_Stride : Interfaces.Unsigned_16;
+      geometry_Index_And_Flags_Buffer_Stride : Interfaces.Unsigned_16;
+      opacity_Micromap_Index_Buffer_Stride : Interfaces.Unsigned_16;
+      index_Buffer : Interfaces.Unsigned_64;
+      vertex_Buffer : Interfaces.Unsigned_64;
+      geometry_Index_And_Flags_Buffer : Interfaces.Unsigned_64;
+      opacity_Micromap_Array : Interfaces.Unsigned_64;
+      opacity_Micromap_Index_Buffer : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   type Cluster_Acceleration_Structure_Build_Triangle_Cluster_Template_Info_NV_T_Bits_1 is record
+      triangle_Count : Bits_9;
+      vertex_Count : Bits_9;
+      position_Truncate_Bit_Count : Bits_6;
+      index_Type : Bits_4;
+      opacity_Micromap_Index_Type : Bits_4;
+   end record
+     with Convention => C;
+   for Cluster_Acceleration_Structure_Build_Triangle_Cluster_Template_Info_NV_T_Bits_1 use record
+      triangle_Count at 0 range 0 .. 8;
+      vertex_Count at 0 range 9 .. 17;
+      position_Truncate_Bit_Count at 0 range 18 .. 23;
+      index_Type at 0 range 24 .. 27;
+      opacity_Micromap_Index_Type at 0 range 28 .. 31;
+   end record;
+   for Cluster_Acceleration_Structure_Build_Triangle_Cluster_Template_Info_NV_T_Bits_1'Size use 32;
+
+   type Cluster_Acceleration_Structure_Build_Triangle_Cluster_Template_Info_NV_T is record
+      cluster_ID : Interfaces.Unsigned_32;
+      cluster_Flags : Cluster_Acceleration_Structure_Cluster_Flags_NV_T;
+      bitfields_1 : Cluster_Acceleration_Structure_Build_Triangle_Cluster_Template_Info_NV_T_Bits_1;
+      base_Geometry_Index_And_Geometry_Flags : Cluster_Acceleration_Structure_Geometry_Index_And_Geometry_Flags_NV_T;
+      index_Buffer_Stride : Interfaces.Unsigned_16;
+      vertex_Buffer_Stride : Interfaces.Unsigned_16;
+      geometry_Index_And_Flags_Buffer_Stride : Interfaces.Unsigned_16;
+      opacity_Micromap_Index_Buffer_Stride : Interfaces.Unsigned_16;
+      index_Buffer : Interfaces.Unsigned_64;
+      vertex_Buffer : Interfaces.Unsigned_64;
+      geometry_Index_And_Flags_Buffer : Interfaces.Unsigned_64;
+      opacity_Micromap_Array : Interfaces.Unsigned_64;
+      opacity_Micromap_Index_Buffer : Interfaces.Unsigned_64;
+      instantiation_Bounding_Box_Limit : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   type Cluster_Acceleration_Structure_Instantiate_Cluster_Info_NV_T_Bits_1 is record
+      geometry_Index_Offset : Bits_24;
+      reserved : Bits_8;
+   end record
+     with Convention => C;
+   for Cluster_Acceleration_Structure_Instantiate_Cluster_Info_NV_T_Bits_1 use record
+      geometry_Index_Offset at 0 range 0 .. 23;
+      reserved at 0 range 24 .. 31;
+   end record;
+   for Cluster_Acceleration_Structure_Instantiate_Cluster_Info_NV_T_Bits_1'Size use 32;
+
+   type Cluster_Acceleration_Structure_Instantiate_Cluster_Info_NV_T is record
+      cluster_Id_Offset : Interfaces.Unsigned_32;
+      bitfields_1 : Cluster_Acceleration_Structure_Instantiate_Cluster_Info_NV_T_Bits_1;
+      cluster_Template_Address : Interfaces.Unsigned_64;
+      vertex_Buffer : Strided_Device_Address_NV_T;
    end record
      with Convention => C;
 
@@ -9109,6 +9226,37 @@ package Vk is
      with Convention => C;
 
    subtype Transform_Matrix_NV_T is Transform_Matrix_KHR_T;
+   type Acceleration_Structure_Instance_KHR_T_Bits_1 is record
+      instance_Custom_Index : Bits_24;
+      mask : Bits_8;
+   end record
+     with Convention => C;
+   for Acceleration_Structure_Instance_KHR_T_Bits_1 use record
+      instance_Custom_Index at 0 range 0 .. 23;
+      mask at 0 range 24 .. 31;
+   end record;
+   for Acceleration_Structure_Instance_KHR_T_Bits_1'Size use 32;
+
+   type Acceleration_Structure_Instance_KHR_T_Bits_2 is record
+      instance_Shader_Binding_Table_Record_Offset : Bits_24;
+      flags : Bits_8;
+   end record
+     with Convention => C;
+   for Acceleration_Structure_Instance_KHR_T_Bits_2 use record
+      instance_Shader_Binding_Table_Record_Offset at 0 range 0 .. 23;
+      flags at 0 range 24 .. 31;
+   end record;
+   for Acceleration_Structure_Instance_KHR_T_Bits_2'Size use 32;
+
+   type Acceleration_Structure_Instance_KHR_T is record
+      transform : Transform_Matrix_KHR_T;
+      bitfields_1 : Acceleration_Structure_Instance_KHR_T_Bits_1;
+      bitfields_2 : Acceleration_Structure_Instance_KHR_T_Bits_2;
+      acceleration_Structure_Reference : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   subtype Acceleration_Structure_Instance_NV_T is Acceleration_Structure_Instance_KHR_T;
    type Acceleration_Structure_Device_Address_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11809,6 +11957,87 @@ package Vk is
       tx : Interfaces.C.C_float;
       ty : Interfaces.C.C_float;
       tz : Interfaces.C.C_float;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_SRT_Motion_Instance_NV_T_Bits_1 is record
+      instance_Custom_Index : Bits_24;
+      mask : Bits_8;
+   end record
+     with Convention => C;
+   for Acceleration_Structure_SRT_Motion_Instance_NV_T_Bits_1 use record
+      instance_Custom_Index at 0 range 0 .. 23;
+      mask at 0 range 24 .. 31;
+   end record;
+   for Acceleration_Structure_SRT_Motion_Instance_NV_T_Bits_1'Size use 32;
+
+   type Acceleration_Structure_SRT_Motion_Instance_NV_T_Bits_2 is record
+      instance_Shader_Binding_Table_Record_Offset : Bits_24;
+      flags : Bits_8;
+   end record
+     with Convention => C;
+   for Acceleration_Structure_SRT_Motion_Instance_NV_T_Bits_2 use record
+      instance_Shader_Binding_Table_Record_Offset at 0 range 0 .. 23;
+      flags at 0 range 24 .. 31;
+   end record;
+   for Acceleration_Structure_SRT_Motion_Instance_NV_T_Bits_2'Size use 32;
+
+   type Acceleration_Structure_SRT_Motion_Instance_NV_T is record
+      transform_T0 : SRT_Data_NV_T;
+      transform_T1 : SRT_Data_NV_T;
+      bitfields_1 : Acceleration_Structure_SRT_Motion_Instance_NV_T_Bits_1;
+      bitfields_2 : Acceleration_Structure_SRT_Motion_Instance_NV_T_Bits_2;
+      acceleration_Structure_Reference : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Matrix_Motion_Instance_NV_T_Bits_1 is record
+      instance_Custom_Index : Bits_24;
+      mask : Bits_8;
+   end record
+     with Convention => C;
+   for Acceleration_Structure_Matrix_Motion_Instance_NV_T_Bits_1 use record
+      instance_Custom_Index at 0 range 0 .. 23;
+      mask at 0 range 24 .. 31;
+   end record;
+   for Acceleration_Structure_Matrix_Motion_Instance_NV_T_Bits_1'Size use 32;
+
+   type Acceleration_Structure_Matrix_Motion_Instance_NV_T_Bits_2 is record
+      instance_Shader_Binding_Table_Record_Offset : Bits_24;
+      flags : Bits_8;
+   end record
+     with Convention => C;
+   for Acceleration_Structure_Matrix_Motion_Instance_NV_T_Bits_2 use record
+      instance_Shader_Binding_Table_Record_Offset at 0 range 0 .. 23;
+      flags at 0 range 24 .. 31;
+   end record;
+   for Acceleration_Structure_Matrix_Motion_Instance_NV_T_Bits_2'Size use 32;
+
+   type Acceleration_Structure_Matrix_Motion_Instance_NV_T is record
+      transform_T0 : Transform_Matrix_KHR_T;
+      transform_T1 : Transform_Matrix_KHR_T;
+      bitfields_1 : Acceleration_Structure_Matrix_Motion_Instance_NV_T_Bits_1;
+      bitfields_2 : Acceleration_Structure_Matrix_Motion_Instance_NV_T_Bits_2;
+      acceleration_Structure_Reference : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Motion_Instance_Data_NV_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               static_Instance : Acceleration_Structure_Instance_KHR_T;
+            when 1 =>
+               matrix_Motion_Instance : Acceleration_Structure_Matrix_Motion_Instance_NV_T;
+            when others =>
+               srt_Motion_Instance : Acceleration_Structure_SRT_Motion_Instance_NV_T;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Acceleration_Structure_Motion_Instance_NV_T is record
+      type_F : Acceleration_Structure_Motion_Instance_Type_NV_T;
+      flags : Acceleration_Structure_Motion_Instance_Flags_NV_T;
+      data : Acceleration_Structure_Motion_Instance_Data_NV_T;
    end record
      with Convention => C;
 
