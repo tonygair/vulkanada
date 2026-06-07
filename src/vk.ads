@@ -2440,6 +2440,10 @@ package Vk is
      with Convention => C;
    type Arr_Unsigned_8_32 is array (0 .. 31) of Interfaces.Unsigned_8
      with Convention => C;
+   type Arr_Integer_32_4 is array (0 .. 3) of Interfaces.Integer_32
+     with Convention => C;
+   type Arr_Unsigned_32_4 is array (0 .. 3) of Interfaces.Unsigned_32
+     with Convention => C;
    type Arr_Unsigned_32_2 is array (0 .. 1) of Interfaces.Unsigned_32
      with Convention => C;
    type Arr_C_float_2 is array (0 .. 1) of Interfaces.C.C_float
@@ -3479,9 +3483,38 @@ package Vk is
    end record
      with Convention => C;
 
+   type Clear_Color_Value_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               float32 : Arr_C_float_4;
+            when 1 =>
+               int32 : Arr_Integer_32_4;
+            when others =>
+               uint32 : Arr_Unsigned_32_4;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
    type Clear_Depth_Stencil_Value_T is record
       depth : Interfaces.C.C_float;
       stencil : Interfaces.Unsigned_32;
+   end record
+     with Convention => C;
+
+   type Clear_Value_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               color : Clear_Color_Value_T;
+            when others =>
+               depth_Stencil : Clear_Depth_Stencil_Value_T;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Clear_Attachment_T is record
+      aspect_Mask : Image_Aspect_Flags_T;
+      color_Attachment : Interfaces.Unsigned_32;
+      clear_Value : Clear_Value_T;
    end record
      with Convention => C;
 
@@ -4315,6 +4348,29 @@ package Vk is
       type_F : Cluster_Acceleration_Structure_Type_NV_T;
       no_Move_Overlap : Interfaces.Unsigned_32;
       max_Moved_Bytes : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   type Cluster_Acceleration_Structure_Op_Input_NV_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               p_Clusters_Bottom_Level : System.Address;
+            when 1 =>
+               p_Triangle_Clusters : System.Address;
+            when others =>
+               p_Move_Objects : System.Address;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Cluster_Acceleration_Structure_Input_Info_NV_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      max_Acceleration_Structure_Count : Interfaces.Unsigned_32;
+      flags : Build_Acceleration_Structure_Flags_KHR_T;
+      op_Type : Cluster_Acceleration_Structure_Op_Type_NV_T;
+      op_Mode : Cluster_Acceleration_Structure_Op_Mode_NV_T;
+      op_Input : Cluster_Acceleration_Structure_Op_Input_NV_T;
    end record
      with Convention => C;
 
@@ -7805,6 +7861,24 @@ package Vk is
    end record
      with Convention => C;
 
+   type Performance_Counter_Result_KHR_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               int32 : Interfaces.Integer_32;
+            when 1 =>
+               int64 : Interfaces.Integer_64;
+            when 2 =>
+               uint32 : Interfaces.Unsigned_32;
+            when 3 =>
+               uint64 : Interfaces.Unsigned_64;
+            when 4 =>
+               float32 : Interfaces.C.C_float;
+            when others =>
+               float64 : Interfaces.C.double;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
    type Acquire_Profiling_Lock_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -7863,6 +7937,28 @@ package Vk is
       s_Type : Structure_Type_T;
       p_Next : System.Address;
       shader_Integer_Functions2 : Interfaces.Unsigned_32;
+   end record
+     with Convention => C;
+
+   type Performance_Value_Data_INTEL_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               value32 : Interfaces.Unsigned_32;
+            when 1 =>
+               value64 : Interfaces.Unsigned_64;
+            when 2 =>
+               value_Float : Interfaces.C.C_float;
+            when 3 =>
+               value_Bool : Interfaces.Unsigned_32;
+            when others =>
+               value_String : System.Address;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Performance_Value_INTEL_T is record
+      type_F : Performance_Value_Type_INTEL_T;
+      data : Performance_Value_Data_INTEL_T;
    end record
      with Convention => C;
 
@@ -8008,6 +8104,30 @@ package Vk is
       p_Next : System.Address;
       pipeline : Pipeline_T;
       executable_Index : Interfaces.Unsigned_32;
+   end record
+     with Convention => C;
+
+   type Pipeline_Executable_Statistic_Value_KHR_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               b32 : Interfaces.Unsigned_32;
+            when 1 =>
+               i64 : Interfaces.Integer_64;
+            when 2 =>
+               u64 : Interfaces.Unsigned_64;
+            when others =>
+               f64 : Interfaces.C.double;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Pipeline_Executable_Statistic_KHR_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      name : Arr_char_256;
+      description : Arr_char_256;
+      format : Pipeline_Executable_Statistic_Format_KHR_T;
+      value : Pipeline_Executable_Statistic_Value_KHR_T;
    end record
      with Convention => C;
 
@@ -8551,6 +8671,14 @@ package Vk is
    end record
      with Convention => C;
 
+   type Sampler_Custom_Border_Color_Create_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      custom_Border_Color : Clear_Color_Value_T;
+      format : Format_T;
+   end record
+     with Convention => C;
+
    type Physical_Device_Custom_Border_Color_Properties_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -8579,6 +8707,133 @@ package Vk is
       p_Next : System.Address;
       border_Color_Swizzle : Interfaces.Unsigned_32;
       border_Color_Swizzle_From_Image : Interfaces.Unsigned_32;
+   end record
+     with Convention => C;
+
+   type Device_Or_Host_Address_KHR_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               device_Address : Interfaces.Unsigned_64;
+            when others =>
+               host_Address : System.Address;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Device_Or_Host_Address_Const_KHR_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               device_Address : Interfaces.Unsigned_64;
+            when others =>
+               host_Address : System.Address;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Device_Or_Host_Address_Const_AMDX_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               device_Address : Interfaces.Unsigned_64;
+            when others =>
+               host_Address : System.Address;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Acceleration_Structure_Geometry_Triangles_Data_KHR_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      vertex_Format : Format_T;
+      vertex_Data : Device_Or_Host_Address_Const_KHR_T;
+      vertex_Stride : Interfaces.Unsigned_64;
+      max_Vertex : Interfaces.Unsigned_32;
+      index_Type : Index_Type_T;
+      index_Data : Device_Or_Host_Address_Const_KHR_T;
+      transform_Data : Device_Or_Host_Address_Const_KHR_T;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Geometry_Aabbs_Data_KHR_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      data : Device_Or_Host_Address_Const_KHR_T;
+      stride : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Geometry_Instances_Data_KHR_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      array_Of_Pointers : Interfaces.Unsigned_32;
+      data : Device_Or_Host_Address_Const_KHR_T;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Geometry_Linear_Swept_Spheres_Data_NV_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      vertex_Format : Format_T;
+      vertex_Data : Device_Or_Host_Address_Const_KHR_T;
+      vertex_Stride : Interfaces.Unsigned_64;
+      radius_Format : Format_T;
+      radius_Data : Device_Or_Host_Address_Const_KHR_T;
+      radius_Stride : Interfaces.Unsigned_64;
+      index_Type : Index_Type_T;
+      index_Data : Device_Or_Host_Address_Const_KHR_T;
+      index_Stride : Interfaces.Unsigned_64;
+      indexing_Mode : Ray_Tracing_Lss_Indexing_Mode_NV_T;
+      end_Caps_Mode : Ray_Tracing_Lss_Primitive_End_Caps_Mode_NV_T;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Geometry_Spheres_Data_NV_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      vertex_Format : Format_T;
+      vertex_Data : Device_Or_Host_Address_Const_KHR_T;
+      vertex_Stride : Interfaces.Unsigned_64;
+      radius_Format : Format_T;
+      radius_Data : Device_Or_Host_Address_Const_KHR_T;
+      radius_Stride : Interfaces.Unsigned_64;
+      index_Type : Index_Type_T;
+      index_Data : Device_Or_Host_Address_Const_KHR_T;
+      index_Stride : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Geometry_Data_KHR_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               triangles : Acceleration_Structure_Geometry_Triangles_Data_KHR_T;
+            when 1 =>
+               aabbs : Acceleration_Structure_Geometry_Aabbs_Data_KHR_T;
+            when others =>
+               instances : Acceleration_Structure_Geometry_Instances_Data_KHR_T;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Acceleration_Structure_Geometry_KHR_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      geometry_Type : Geometry_Type_KHR_T;
+      geometry : Acceleration_Structure_Geometry_Data_KHR_T;
+      flags : Geometry_Flags_KHR_T;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Build_Geometry_Info_KHR_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      type_F : Acceleration_Structure_Type_KHR_T;
+      flags : Build_Acceleration_Structure_Flags_KHR_T;
+      mode : Build_Acceleration_Structure_Mode_KHR_T;
+      src_Acceleration_Structure : Acceleration_Structure_KHR_T;
+      dst_Acceleration_Structure : Acceleration_Structure_KHR_T;
+      geometry_Count : Interfaces.Unsigned_32;
+      p_Geometries : System.Address;
+      pp_Geometries : System.Address;
+      scratch_Data : Device_Or_Host_Address_KHR_T;
    end record
      with Convention => C;
 
@@ -8635,6 +8890,24 @@ package Vk is
       s_Type : Structure_Type_T;
       p_Next : System.Address;
       src : Acceleration_Structure_KHR_T;
+      dst : Acceleration_Structure_KHR_T;
+      mode : Copy_Acceleration_Structure_Mode_KHR_T;
+   end record
+     with Convention => C;
+
+   type Copy_Acceleration_Structure_To_Memory_Info_KHR_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      src : Acceleration_Structure_KHR_T;
+      dst : Device_Or_Host_Address_KHR_T;
+      mode : Copy_Acceleration_Structure_Mode_KHR_T;
+   end record
+     with Convention => C;
+
+   type Copy_Memory_To_Acceleration_Structure_Info_KHR_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      src : Device_Or_Host_Address_Const_KHR_T;
       dst : Acceleration_Structure_KHR_T;
       mode : Copy_Acceleration_Structure_Mode_KHR_T;
    end record
@@ -9384,6 +9657,24 @@ package Vk is
    end record
      with Convention => C;
 
+   type Indirect_Execution_Set_Info_EXT_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               p_Pipeline_Info : System.Address;
+            when others =>
+               p_Shader_Info : System.Address;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Indirect_Execution_Set_Create_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      type_F : Indirect_Execution_Set_Info_Type_EXT_T;
+      info : Indirect_Execution_Set_Info_EXT_T;
+   end record
+     with Convention => C;
+
    type Generated_Commands_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -9469,6 +9760,20 @@ package Vk is
       shader_Stages : Shader_Stage_Flags_T;
    end record
      with Convention => C;
+
+   type Indirect_Commands_Token_Data_EXT_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               p_Push_Constant : System.Address;
+            when 1 =>
+               p_Vertex_Buffer : System.Address;
+            when 2 =>
+               p_Index_Buffer : System.Address;
+            when others =>
+               p_Execution_Set : System.Address;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
 
    type Pipeline_Viewport_Depth_Clip_Control_Create_Info_EXT_T is record
       s_Type : Structure_Type_T;
@@ -11007,6 +11312,40 @@ package Vk is
    end record
      with Convention => C;
 
+   type Descriptor_Data_EXT_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               p_Sampler : System.Address;
+            when 1 =>
+               p_Combined_Image_Sampler : System.Address;
+            when 2 =>
+               p_Input_Attachment_Image : System.Address;
+            when 3 =>
+               p_Sampled_Image : System.Address;
+            when 4 =>
+               p_Storage_Image : System.Address;
+            when 5 =>
+               p_Uniform_Texel_Buffer : System.Address;
+            when 6 =>
+               p_Storage_Texel_Buffer : System.Address;
+            when 7 =>
+               p_Uniform_Buffer : System.Address;
+            when 8 =>
+               p_Storage_Buffer : System.Address;
+            when others =>
+               acceleration_Structure : Interfaces.Unsigned_64;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Descriptor_Get_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      type_F : Descriptor_Type_T;
+      data : Descriptor_Data_EXT_T;
+   end record
+     with Convention => C;
+
    type Buffer_Capture_Descriptor_Data_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11148,6 +11487,13 @@ package Vk is
       p_Next : System.Address;
       spheres : Interfaces.Unsigned_32;
       linear_Swept_Spheres : Interfaces.Unsigned_32;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Geometry_Motion_Triangles_Data_NV_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      vertex_Data : Device_Or_Host_Address_Const_KHR_T;
    end record
      with Convention => C;
 
@@ -11357,6 +11703,20 @@ package Vk is
    type Rendering_End_Info_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
+   end record
+     with Convention => C;
+
+   type Rendering_Attachment_Info_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      image_View : Image_View_T;
+      image_Layout : Image_Layout_T;
+      resolve_Mode : Resolve_Mode_Flag_Bits_T;
+      resolve_Image_View : Image_View_T;
+      resolve_Image_Layout : Image_Layout_T;
+      load_Op : Attachment_Load_Op_T;
+      store_Op : Attachment_Store_Op_T;
+      clear_Value : Clear_Value_T;
    end record
      with Convention => C;
 
@@ -11666,6 +12026,23 @@ package Vk is
    end record
      with Convention => C;
 
+   type Micromap_Build_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      type_F : Micromap_Type_EXT_T;
+      flags : Build_Micromap_Flags_EXT_T;
+      mode : Build_Micromap_Mode_EXT_T;
+      dst_Micromap : Micromap_EXT_T;
+      usage_Counts_Count : Interfaces.Unsigned_32;
+      p_Usage_Counts : System.Address;
+      pp_Usage_Counts : System.Address;
+      data : Device_Or_Host_Address_Const_KHR_T;
+      scratch_Data : Device_Or_Host_Address_KHR_T;
+      triangle_Array : Device_Or_Host_Address_Const_KHR_T;
+      triangle_Array_Stride : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
    type Acceleration_Structure_Geometry_Micromap_Data_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11701,6 +12078,24 @@ package Vk is
       s_Type : Structure_Type_T;
       p_Next : System.Address;
       src : Micromap_EXT_T;
+      dst : Micromap_EXT_T;
+      mode : Copy_Micromap_Mode_EXT_T;
+   end record
+     with Convention => C;
+
+   type Copy_Micromap_To_Memory_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      src : Micromap_EXT_T;
+      dst : Device_Or_Host_Address_KHR_T;
+      mode : Copy_Micromap_Mode_EXT_T;
+   end record
+     with Convention => C;
+
+   type Copy_Memory_To_Micromap_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      src : Device_Or_Host_Address_Const_KHR_T;
       dst : Micromap_EXT_T;
       mode : Copy_Micromap_Mode_EXT_T;
    end record
@@ -11781,6 +12176,20 @@ package Vk is
    end record
      with Convention => C;
 
+   type Acceleration_Structure_Triangles_Opacity_Micromap_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      index_Type : Index_Type_T;
+      index_Buffer : Device_Or_Host_Address_Const_KHR_T;
+      index_Stride : Interfaces.Unsigned_64;
+      base_Triangle : Interfaces.Unsigned_32;
+      usage_Counts_Count : Interfaces.Unsigned_32;
+      p_Usage_Counts : System.Address;
+      pp_Usage_Counts : System.Address;
+      micromap : Micromap_EXT_T;
+   end record
+     with Convention => C;
+
    type Physical_Device_Displacement_Micromap_Features_NV_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -11792,6 +12201,28 @@ package Vk is
       s_Type : Structure_Type_T;
       p_Next : System.Address;
       max_Displacement_Micromap_Subdivision_Level : Interfaces.Unsigned_32;
+   end record
+     with Convention => C;
+
+   type Acceleration_Structure_Triangles_Displacement_Micromap_NV_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      displacement_Bias_And_Scale_Format : Format_T;
+      displacement_Vector_Format : Format_T;
+      displacement_Bias_And_Scale_Buffer : Device_Or_Host_Address_Const_KHR_T;
+      displacement_Bias_And_Scale_Stride : Interfaces.Unsigned_64;
+      displacement_Vector_Buffer : Device_Or_Host_Address_Const_KHR_T;
+      displacement_Vector_Stride : Interfaces.Unsigned_64;
+      displaced_Micromap_Primitive_Flags : Device_Or_Host_Address_Const_KHR_T;
+      displaced_Micromap_Primitive_Flags_Stride : Interfaces.Unsigned_64;
+      index_Type : Index_Type_T;
+      index_Buffer : Device_Or_Host_Address_Const_KHR_T;
+      index_Stride : Interfaces.Unsigned_64;
+      base_Triangle : Interfaces.Unsigned_32;
+      usage_Counts_Count : Interfaces.Unsigned_32;
+      p_Usage_Counts : System.Address;
+      pp_Usage_Counts : System.Address;
+      micromap : Micromap_EXT_T;
    end record
      with Convention => C;
 
@@ -12656,6 +13087,21 @@ package Vk is
    end record
      with Convention => C;
 
+   type Dispatch_Graph_Info_AMDX_T is record
+      node_Index : Interfaces.Unsigned_32;
+      payload_Count : Interfaces.Unsigned_32;
+      payloads : Device_Or_Host_Address_Const_AMDX_T;
+      payload_Stride : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
+   type Dispatch_Graph_Count_Info_AMDX_T is record
+      count : Interfaces.Unsigned_32;
+      infos : Device_Or_Host_Address_Const_AMDX_T;
+      stride : Interfaces.Unsigned_64;
+   end record
+     with Convention => C;
+
    type Physical_Device_Anti_Lag_Features_AMD_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13311,6 +13757,19 @@ package Vk is
    end record
      with Convention => C;
 
+   type Acceleration_Structure_Dense_Geometry_Format_Triangles_Data_AMDX_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      compressed_Data : Device_Or_Host_Address_Const_KHR_T;
+      data_Size : Interfaces.Unsigned_64;
+      num_Triangles : Interfaces.Unsigned_32;
+      num_Vertices : Interfaces.Unsigned_32;
+      max_Primitive_Index : Interfaces.Unsigned_32;
+      max_Geometry_Index : Interfaces.Unsigned_32;
+      format : Compressed_Triangle_Format_AMDX_T;
+   end record
+     with Convention => C;
+
    type Physical_Device_Depth_Clamp_Zero_One_Features_KHR_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -13345,6 +13804,24 @@ package Vk is
       cooperative_Vector_Training_Float16_Accumulation : Interfaces.Unsigned_32;
       cooperative_Vector_Training_Float32_Accumulation : Interfaces.Unsigned_32;
       max_Cooperative_Vector_Components : Interfaces.Unsigned_32;
+   end record
+     with Convention => C;
+
+   type Convert_Cooperative_Vector_Matrix_Info_NV_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      src_Size : Interfaces.C.size_t;
+      src_Data : Device_Or_Host_Address_Const_KHR_T;
+      p_Dst_Size : System.Address;
+      dst_Data : Device_Or_Host_Address_KHR_T;
+      src_Component_Type : Component_Type_KHR_T;
+      dst_Component_Type : Component_Type_KHR_T;
+      num_Rows : Interfaces.Unsigned_32;
+      num_Columns : Interfaces.Unsigned_32;
+      src_Layout : Cooperative_Vector_Matrix_Layout_NV_T;
+      src_Stride : Interfaces.C.size_t;
+      dst_Layout : Cooperative_Vector_Matrix_Layout_NV_T;
+      dst_Stride : Interfaces.C.size_t;
    end record
      with Convention => C;
 
@@ -14210,6 +14687,28 @@ package Vk is
    end record
      with Convention => C;
 
+   type Resource_Descriptor_Data_EXT_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               p_Image : System.Address;
+            when 1 =>
+               p_Texel_Buffer : System.Address;
+            when 2 =>
+               p_Address_Range : System.Address;
+            when others =>
+               p_Tensor_ARM : System.Address;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Resource_Descriptor_Info_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      type_F : Descriptor_Type_T;
+      data : Resource_Descriptor_Data_EXT_T;
+   end record
+     with Convention => C;
+
    type Push_Data_Info_EXT_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -14294,6 +14793,46 @@ package Vk is
    type Descriptor_Mapping_Source_Indirect_Address_EXT_T is record
       push_Offset : Interfaces.Unsigned_32;
       address_Offset : Interfaces.Unsigned_32;
+   end record
+     with Convention => C;
+
+   type Descriptor_Mapping_Source_Data_EXT_T (Kind : Interfaces.C.unsigned := 0) is record
+         case Kind is
+            when 0 =>
+               constant_Offset : Descriptor_Mapping_Source_Constant_Offset_EXT_T;
+            when 1 =>
+               push_Index : Descriptor_Mapping_Source_Push_Index_EXT_T;
+            when 2 =>
+               indirect_Index : Descriptor_Mapping_Source_Indirect_Index_EXT_T;
+            when 3 =>
+               indirect_Index_Array : Descriptor_Mapping_Source_Indirect_Index_Array_EXT_T;
+            when 4 =>
+               heap_Data : Descriptor_Mapping_Source_Heap_Data_EXT_T;
+            when 5 =>
+               push_Data_Offset : Interfaces.Unsigned_32;
+            when 6 =>
+               push_Address_Offset : Interfaces.Unsigned_32;
+            when 7 =>
+               indirect_Address : Descriptor_Mapping_Source_Indirect_Address_EXT_T;
+            when 8 =>
+               shader_Record_Index : Descriptor_Mapping_Source_Shader_Record_Index_EXT_T;
+            when 9 =>
+               shader_Record_Data_Offset : Interfaces.Unsigned_32;
+            when others =>
+               shader_Record_Address_Offset : Interfaces.Unsigned_32;
+         end case;
+   end record
+     with Unchecked_Union, Convention => C_Pass_By_Copy;
+
+   type Descriptor_Set_And_Binding_Mapping_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      descriptor_Set : Interfaces.Unsigned_32;
+      first_Binding : Interfaces.Unsigned_32;
+      binding_Count : Interfaces.Unsigned_32;
+      resource_Mask : Spirv_Resource_Type_Flags_EXT_T;
+      source : Descriptor_Mapping_Source_EXT_T;
+      source_Data : Descriptor_Mapping_Source_Data_EXT_T;
    end record
      with Convention => C;
 
@@ -14729,6 +15268,20 @@ package Vk is
    end record
      with Convention => C;
 
+   type Cluster_Acceleration_Structure_Commands_Info_NV_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      input : Cluster_Acceleration_Structure_Input_Info_NV_T;
+      dst_Implicit_Data : Interfaces.Unsigned_64;
+      scratch_Data : Interfaces.Unsigned_64;
+      dst_Addresses_Array : Strided_Device_Address_Region_KHR_T;
+      dst_Sizes_Array : Strided_Device_Address_Region_KHR_T;
+      src_Infos_Array : Strided_Device_Address_Region_KHR_T;
+      src_Infos_Count : Interfaces.Unsigned_64;
+      address_Resolution_Flags : Cluster_Acceleration_Structure_Address_Resolution_Flags_NV_T;
+   end record
+     with Convention => C;
+
    type Physical_Device_Properties2_T is record
       s_Type : Structure_Type_T;
       p_Next : System.Address;
@@ -14740,6 +15293,15 @@ package Vk is
       s_Type : Structure_Type_T;
       p_Next : System.Address;
       properties : Physical_Device_Properties2_T;
+   end record
+     with Convention => C;
+
+   type Indirect_Commands_Layout_Token_EXT_T is record
+      s_Type : Structure_Type_T;
+      p_Next : System.Address;
+      type_F : Indirect_Commands_Token_Type_EXT_T;
+      data : Indirect_Commands_Token_Data_EXT_T;
+      offset : Interfaces.Unsigned_32;
    end record
      with Convention => C;
 

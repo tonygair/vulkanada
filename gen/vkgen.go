@@ -316,14 +316,18 @@ func main() {
 	// Name registry for member resolution: every named type -> its Ada name.
 	known := map[string]string{}
 	isStruct := map[string]bool{}
+	isUnion := map[string]bool{}
 	for _, t := range reg.Types.Type {
 		if n := t.Name(); n != "" {
 			switch t.Category { // only categories we actually emit go in the registry
-			case "handle", "bitmask", "struct":
+			case "handle", "bitmask", "struct", "union":
 				known[n] = adaType(n)
 			}
 			if t.Category == "struct" {
 				isStruct[n] = true
+			}
+			if t.Category == "union" {
+				isUnion[n] = true
 			}
 		}
 	}
@@ -474,9 +478,9 @@ func main() {
 	}
 
 	// Pre-pass: register every fixed-array component type, then emit them as
-	// named types ahead of the structs that use them.
+	// named types ahead of the structs (and unions) that use them.
 	for _, t := range reg.Types.Type {
-		if t.Category != "struct" {
+		if t.Category != "struct" && t.Category != "union" {
 			continue
 		}
 		for _, m := range t.Members {
@@ -524,7 +528,7 @@ func main() {
 			if !ok {
 				return "", nil, false
 			}
-			if !strings.Contains(m.Text, "*") && isStruct[m.Type] {
+			if !strings.Contains(m.Text, "*") && (isStruct[m.Type] || isUnion[m.Type]) {
 				deps = append(deps, m.Type)
 			}
 			fields = append(fields, fmt.Sprintf("      %s : %s;", fn, mt))
@@ -536,14 +540,66 @@ func main() {
 			adaType(t.Name()), strings.Join(fields, "\n"))
 		return body, deps, true
 	}
+	// Unions -> Ada Unchecked_Union variant records (faithful C overlay; the
+	// discriminant is not stored, every member is its own variant arm).
+	renderUnion := func(t TypeDef) (string, []string, bool) {
+		var arms, deps []string
+		seenF := map[string]bool{}
+		for _, m := range t.Members {
+			if !appliesToVulkan(m.Api) {
+				continue
+			}
+			fn := adaIdent(m.Name)
+			if seenF[strings.ToLower(fn)] {
+				continue
+			}
+			seenF[strings.ToLower(fn)] = true
+			var mt string
+			if strings.Contains(m.Text, "[") || m.EnumDim != "" {
+				elem, sizes, ok := arrayComponent(m, known, constants, isStruct)
+				if !ok {
+					return "", nil, false
+				}
+				mt = arrayName(elem, sizes)
+			} else {
+				var ok bool
+				mt, ok = memberType(m, known)
+				if !ok {
+					return "", nil, false
+				}
+				if !strings.Contains(m.Text, "*") && (isStruct[m.Type] || isUnion[m.Type]) {
+					deps = append(deps, m.Type)
+				}
+			}
+			arms = append(arms, fmt.Sprintf("            when %d =>\n               %s : %s;", len(arms), fn, mt))
+		}
+		if len(arms) == 0 {
+			return "", nil, false
+		}
+		last := len(arms) - 1 // last arm must be `others` so the case is complete
+		arms[last] = strings.Replace(arms[last], fmt.Sprintf("when %d =>", last), "when others =>", 1)
+		body := fmt.Sprintf(
+			"   type %s (Kind : Interfaces.C.unsigned := 0) is record\n"+
+				"         case Kind is\n%s\n         end case;\n"+
+				"   end record\n     with Unchecked_Union, Convention => C_Pass_By_Copy;\n\n",
+			adaType(t.Name()), strings.Join(arms, "\n"))
+		return body, deps, true
+	}
 	emittedS := map[string]bool{}
 	for {
 		progress := false
 		for _, t := range reg.Types.Type {
-			if t.Category != "struct" || t.Name() == "" || emittedS[t.Name()] {
+			if (t.Category != "struct" && t.Category != "union") || t.Name() == "" || emittedS[t.Name()] {
 				continue
 			}
-			body, deps, ok := render(t)
+			var body string
+			var deps []string
+			var ok bool
+			if t.Category == "union" {
+				body, deps, ok = renderUnion(t)
+			} else {
+				body, deps, ok = render(t)
+			}
 			if !ok {
 				continue
 			}
@@ -569,7 +625,7 @@ func main() {
 	}
 	structsDeferred := 0
 	for _, t := range reg.Types.Type {
-		if t.Category == "struct" && t.Name() != "" && !emittedS[t.Name()] {
+		if (t.Category == "struct" || t.Category == "union") && t.Name() != "" && !emittedS[t.Name()] {
 			structsDeferred++
 		}
 	}

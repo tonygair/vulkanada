@@ -1,0 +1,54 @@
+# vulkanada — factory plan (regenerate & verify the real target)
+
+**Target:** the **generated, SPARK-verified, ergonomically-thick, Alire-shipped** Vulkan-Ada binding that obsoletes the hand-written incumbents.
+**Date:** 2026-06-07. **Baseline:** builds clean (lib + examples, exit 0) on Bill via `~/dev/vulkanada`.
+
+## Why this, not patching VulkAda
+VulkAda (Phaser Cat, LGPL-3, external) is the mature incumbent — 266 hand files, Vulkan 1.4 + every vendor's extensions, real ergonomic thickness. But it ships **no build system, no verification, and hand-authoring defects** (a body whose filename didn't match its unit shipped broken). A binding **stamped from `vk.xml`** can't have those defects *by construction*, can be **regenerated for any Vulkan version**, is **Apache** (vk.xml) not LGPL, and is the only one with a **machine-checked safety layer**. VulkAda is the **ergonomics reference and the bar** — studied, never copied (LGPL).
+
+## Proof boundary (state this precisely; do not overclaim)
+SPARK proves the **Ada-side usage discipline** — a dead handle can't be used, a child can't be created from a destroyed parent, parameter contracts hold, no Ada-model runtime errors. It does **not** prove the driver/GPU (foreign C, outside SPARK's model). "Verified" = **misuse made impossible at compile time**, not "proven graphics."
+
+## Baseline — what exists today
+- Thin binding generated from `vk.xml` (`vkgen.go` → `src/vk.ads`, 19.5k lines, ~95% core), compiles clean.
+- Safety: generated `Safe_<Handle>` (uniform device-children) + hand `Safe_Instance/Device`; proof witnesses (`test/vk_safe_proof.adb`, `vk_safe_gen_proof.adb`).
+- First light proven via MoltenVK on the M5.
+- Generator-lovelacing begun: `gen-ada/vk_ident_pkg` (naming logic → SPARK, with gnatprove).
+- Alire crate scaffolding present (`alire.toml`, GPR split).
+
+**Phase 0 measured (2026-06-07):** builds clean (lib + examples). Coverage: **738/752 commands (~98%, 14 deferred)**, **1362/1735 structs (~78%, 373 deferred = the unions)**. Proof: **8/8 checks proved, 0 unproved** — but the proven surface is tiny (the safety witnesses; the whole thin binding is `SPARK_Mode => Off`, correctly, as raw C imports). So today's "verified" = a small green safety demo; **broad proof is Phase 2**, not yet built. Don't let "SPARK-verified" oversell 8 checks.
+
+## The plan — phased, factory-shaped
+Each phase notes the **mechanism**: *gen* = deterministic generation (extend the Go generators — the right tool, not LLM); *forge* = the LLM spec→forge→gate pipeline; *lovelace* = re-express a generator in verified SPARK.
+
+**Phase 0 — Baseline & shippable skeleton (small).**
+- Run `gnatprove -P examples.gpr` → record **exactly what's proven today** (the bar).
+- Run `vkgen` → record coverage stats (structs/commands + deferred counts) → quantify the gap.
+- Publish the Alire crate as v0.1 (thin + thin-safe, honest "early" status).
+- *Output:* a known baseline + a real shippable artifact. *(first step)*
+
+**Phase 1 — Complete the thin binding (gen).**
+- Extend `vkgen.go`: unions + union-typed struct members, platform-external types, batch creators (pipelines) → ~100% core + KHR.
+- Then vendor extensions (NV/AMD/Intel/QCOM/…) as increments, to match VulkAda's breadth.
+- Each increment: regen → compile-gate. No hand-editing the generated output.
+- **✅ Unions done (2026-06-07):** `vkgen` now emits Vulkan unions as Ada `Unchecked_Union` variant records (+ un-defers union-using structs). Deferred **373 → 343**; regenerated `src/vk.ads` builds clean. **Remaining Phase 1:** array-of-struct + bitfield members (the bulk of the remaining 343) and the 14 deferred commands (batch creators / platform-external). *(vkgen.go change uncommitted.)*
+
+**Phase 2 — Broaden the proven safety layer (gen + proof).**
+- Extend `safegen` beyond uniform handles: full parent-child handle graph, command-buffer recording state, descriptor/pool lifetimes — as **generated SPARK contracts**, each with a gnatprove witness.
+- Mechanism: generate contracts + gnatprove gate. (Ada-side discipline only — see proof boundary.)
+
+**Phase 3 — Forge the ergonomic thick layer (forge — the bulk of the value).**
+- Per-subsystem idiomatic wrappers on top of the proven thin+safe base: buffers, images, command pools, devices, pipelines, descriptor sets … RAII-style handle objects, Ada arrays↔C marshalling, ergonomic results.
+- **This is the factory pipeline's job** — spec → forge → compile-gate (+ prove where contracts apply), **one subsystem per forge unit**, VulkAda's ergonomics as the reference. Dogfooding at scale.
+
+**Phase 4 — Lovelace the generators to SPARK (lovelace, longer-term).**
+- Continue `gen-ada/`: carry `vkgen`/`safegen` logic from Go into verified SPARK (`vk_ident_pkg` is brick one).
+- End state: **registry → verified generator → verified binding** — the whole chain sovereign and proven.
+
+## Decisions (locked 2026-06-07)
+1. **Extension breadth:** core + KHR first; **vendor extensions on demand** (NV/AMD/Intel/QCOM/… only when a project pulls them).
+2. **Thick-layer depth:** **full VulkAda-parity ergonomics** — not a lean subset.
+3. **Order (Claude's call):** **0 → 1 (complete core+KHR thin) → 2 (broaden proven safety over that surface) → 3 (full thick parity over core+KHR)**; then repeat 1→2→3 per vendor as pulled; **4 (lovelace the generators) in parallel, longer-term.** Rationale: the thick layer sits on the thin binding *and* the proven safety, so a surface must be complete + proven before it's thickened.
+
+## First step
+**Phase 0:** establish the proof baseline (`gnatprove`) + the vkgen coverage stats, so the starting line is a measured fact, not a guess.
