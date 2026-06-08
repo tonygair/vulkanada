@@ -18,6 +18,7 @@ pragma Ada_2022;
 
 with Ada.Finalization;
 with Interfaces;
+with Vk;
 with Vk_Safe;
 with Vk_Safe_Gen;
 
@@ -65,6 +66,10 @@ package Vk_Fat.Images is
    function Is_Valid    (Img : Image) return Boolean;
    function Last_Status (Img : Image) return Status;
 
+   --  Raw handle escape hatch -- the underlying VkImage, for composing this
+   --  image into another object's create-info (e.g. an image view of it).
+   function Raw_Handle (Img : Image) return Vk.Image_T;
+
 private
 
    type Image is new Ada.Finalization.Limited_Controlled with record
@@ -79,5 +84,8 @@ private
 
    function Is_Valid    (Img : Image) return Boolean is (Img.Valid);
    function Last_Status (Img : Image) return Status  is (Img.Stat);
+
+   function Raw_Handle (Img : Image) return Vk.Image_T is
+     (Vk_Safe_Gen.Raw_Handle (Img.Handle));
 
 end Vk_Fat.Images;

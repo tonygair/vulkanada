@@ -6,7 +6,6 @@
 pragma Ada_2022;
 
 with System;
-with Vk;
 
 package body Vk_Fat.Images is
 
