@@ -17,6 +17,7 @@ pragma Ada_2022;
 
 with Ada.Finalization;
 with Interfaces;
+with Vk;
 with Vk_Safe;
 with Vk_Safe_Gen;
 with Vk_Fat.Images;   --  the curated Image_Format enum
@@ -52,6 +53,10 @@ package Vk_Fat.Render_Passes is
    function Is_Valid    (R : Render_Pass) return Boolean;
    function Last_Status (R : Render_Pass) return Status;
 
+   --  Raw handle escape hatch -- the underlying VkRenderPass, for composing
+   --  into a framebuffer's create-info.
+   function Raw_Handle (R : Render_Pass) return Vk.Render_Pass_T;
+
 private
 
    type Render_Pass is new Ada.Finalization.Limited_Controlled with record
@@ -65,5 +70,8 @@ private
 
    function Is_Valid    (R : Render_Pass) return Boolean is (R.Valid);
    function Last_Status (R : Render_Pass) return Status  is (R.Stat);
+
+   function Raw_Handle (R : Render_Pass) return Vk.Render_Pass_T is
+     (Vk_Safe_Gen.Raw_Handle (R.Handle));
 
 end Vk_Fat.Render_Passes;

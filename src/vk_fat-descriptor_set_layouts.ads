@@ -17,6 +17,7 @@ pragma Ada_2022;
 
 with Ada.Finalization;
 with Interfaces;
+with Vk;
 with Vk_Safe;
 with Vk_Safe_Gen;
 
@@ -53,6 +54,10 @@ package Vk_Fat.Descriptor_Set_Layouts is
    function Is_Valid    (L : Descriptor_Set_Layout) return Boolean;
    function Last_Status (L : Descriptor_Set_Layout) return Status;
 
+   --  Raw handle escape hatch -- the underlying VkDescriptorSetLayout, for
+   --  composing into a pipeline layout's set-layout array.
+   function Raw_Handle (L : Descriptor_Set_Layout) return Vk.Descriptor_Set_Layout_T;
+
 private
 
    type Descriptor_Set_Layout is new Ada.Finalization.Limited_Controlled with record
@@ -66,5 +71,8 @@ private
 
    function Is_Valid    (L : Descriptor_Set_Layout) return Boolean is (L.Valid);
    function Last_Status (L : Descriptor_Set_Layout) return Status  is (L.Stat);
+
+   function Raw_Handle (L : Descriptor_Set_Layout) return Vk.Descriptor_Set_Layout_T is
+     (Vk_Safe_Gen.Raw_Handle (L.Handle));
 
 end Vk_Fat.Descriptor_Set_Layouts;

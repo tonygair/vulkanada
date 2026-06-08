@@ -16,6 +16,7 @@
 pragma Ada_2022;
 
 with Ada.Finalization;
+with Vk;
 with Vk_Safe;
 with Vk_Safe_Gen;
 with Vk_Fat.Images;
@@ -40,6 +41,10 @@ package Vk_Fat.Image_Views is
    function Is_Valid    (V : Image_View) return Boolean;
    function Last_Status (V : Image_View) return Status;
 
+   --  Raw handle escape hatch -- the underlying VkImageView, for composing
+   --  into a framebuffer's attachment array.
+   function Raw_Handle (V : Image_View) return Vk.Image_View_T;
+
 private
 
    type Image_View is new Ada.Finalization.Limited_Controlled with record
@@ -53,5 +58,8 @@ private
 
    function Is_Valid    (V : Image_View) return Boolean is (V.Valid);
    function Last_Status (V : Image_View) return Status  is (V.Stat);
+
+   function Raw_Handle (V : Image_View) return Vk.Image_View_T is
+     (Vk_Safe_Gen.Raw_Handle (V.Handle));
 
 end Vk_Fat.Image_Views;
