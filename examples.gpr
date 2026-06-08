@@ -3,7 +3,7 @@
 --  present. On macOS: `brew install vulkan-loader molten-vk`, then
 --    LIBRARY_PATH=$(xcrun --show-sdk-path)/usr/lib gprbuild -P examples.gpr
 
-with "vulkan_ada.gpr";
+with "df_vulkan.gpr";
 
 project Examples is
 

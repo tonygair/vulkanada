@@ -3,7 +3,7 @@
 An Ada binding to the [Vulkan](https://www.vulkan.org/) graphics & compute API —
 **generated** from the Khronos registry, with a **SPARK-verified safety layer** on top.
 
-Alire crate: **`vulkan_ada`**.
+Alire crate: **`df_vulkan`**.
 
 Two things make it unusual:
 
@@ -43,9 +43,9 @@ pattern before generation; `src/vk.ads` (package `Vk`) is canonical.
 Requires GNAT + GPRbuild (e.g. via [Alire](https://alire.ada.dev/)).
 
 ```sh
-gprbuild  -P vulkan_ada.gpr    # build the binding (library; no loader needed)
+gprbuild  -P df_vulkan.gpr    # build the binding (library; no loader needed)
 gprbuild  -P examples.gpr      # build the demos (links a Vulkan loader)
-gnatprove -P examples.gpr      # check the SPARK safety proofs
+gnatprove -P examples.gpr -U      # check the SPARK safety proofs
 ```
 
 On macOS install the loader and MoltenVK (`brew install vulkan-loader molten-vk`)

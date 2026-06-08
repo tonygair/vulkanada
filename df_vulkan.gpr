@@ -4,7 +4,7 @@
 --  the system Vulkan loader is linked by *your* application, not the crate.
 --  Demos live in examples.gpr (they need a loader).
 
-project Vulkan_Ada is
+project Df_Vulkan is
 
    for Source_Dirs use ("src");
    for Object_Dir  use "obj";
@@ -13,4 +13,4 @@ project Vulkan_Ada is
       for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa");
    end Compiler;
 
-end Vulkan_Ada;
+end Df_Vulkan;
