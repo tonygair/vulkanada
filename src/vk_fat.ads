@@ -6,7 +6,8 @@
 --                     System.Address, hand-built C structs. Unsafe by nature.
 --    Vk_Safe(_Gen) -- SAFE: PROVEN live/parent-child discipline. gnatprove
 --                     rejects use-after-free / child-from-dead-parent at build.
---    Vk_Fat        -- THIS: VulkAda-parity ergonomics over the proven base.
+--    Vk_Fat        -- THIS: VulkAda-INSPIRED ergonomics (RAII) over the proven
+--                     base -- its decomposition, not an API clone (doc/vk_fat.md).
 --
 --  What the fat tier adds, per subsystem:
 --    * typed parameters    -- no hand-built C structs, no System.Address
