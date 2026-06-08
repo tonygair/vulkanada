@@ -1,7 +1,3 @@
---  Body for Vk_Fat.Command_Pools. Forged from the spec, mirroring the Buffer
---  pattern-setter body. Trusted ergonomic glue (SPARK off): it marshals typed
---  Ada -> the raw C create-info and drives the proven safe tier.
-
 pragma Ada_2022;
 
 with System;
@@ -15,8 +11,8 @@ package body Vk_Fat.Command_Pools is
    function To_Raw_Flags (F : Command_Pool_Flag_Set) return Vk.Command_Pool_Create_Flags_T is
       R : Vk.Command_Pool_Create_Flags_T := 0;
    begin
-      if F (Transient)            then R := R or Vk.COMMAND_POOL_CREATE_TRANSIENT_BIT;            end if;
-      if F (Reset_Command_Buffer) then R := R or Vk.COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT; end if;
+      if F (Transient)            then R := R or Vk.COMMAND_POOL_CREATE_TRANSIENT_BIT;             end if;
+      if F (Reset_Command_Buffer) then R := R or Vk.COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;  end if;
       return R;
    end To_Raw_Flags;
 

@@ -1,8 +1,3 @@
---  Body for Vk_Fat.Semaphores. Forged from the spec via the body-fill
---  pipeline; mirrors the Buffer pattern-setter. Trusted ergonomic glue
---  (SPARK off): it marshals typed Ada -> the raw C create-info and drives
---  the proven safe tier.
-
 pragma Ada_2022;
 
 with System;

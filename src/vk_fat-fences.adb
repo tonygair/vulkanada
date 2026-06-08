@@ -1,6 +1,6 @@
---  Body for Vk_Fat.Fences. Forged from the .ads on the Buffer pattern;
---  trusted ergonomic glue (SPARK off) that marshals typed Ada -> the raw C
---  create-info and drives the proven safe tier underneath.
+--  Body for Vk_Fat.Fences. Forged from the Buffer pattern (see Vk_Fat body):
+--  trusted ergonomic glue (SPARK off) that marshals the typed Signaled flag
+--  into the raw Vk create-info and drives the proven safe tier.
 
 pragma Ada_2022;
 
@@ -8,7 +8,6 @@ with System;
 with Vk;
 
 package body Vk_Fat.Fences is
-
 
    function Create_Fence
      (Device   : Vk_Safe.Safe_Device;

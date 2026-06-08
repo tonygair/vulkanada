@@ -1,6 +1,6 @@
---  Body for Vk_Fat.Events. Forged from the Buffer pattern-setter; trusted
---  ergonomic glue (SPARK off) that marshals the typed Ada create-info into
---  the raw C struct and drives the proven safe tier underneath.
+--  Body for Vk_Fat.Events. Forged from the Buffer pattern in Vk_Fat: trusted
+--  ergonomic glue (SPARK off) that marshals a typed Ada call into the raw C
+--  create-info and drives the proven safe tier underneath.
 
 pragma Ada_2022;
 
