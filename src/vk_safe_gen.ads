@@ -13,6 +13,9 @@ is
 
    type Safe_Command_Pool is private;
    function Is_Live (X : Safe_Command_Pool) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Command_Pool) return Vk.Command_Pool_T;
    procedure Create_Command_Pool
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Command_Pool; Success : out Boolean)
@@ -24,6 +27,9 @@ is
 
    type Safe_Buffer is private;
    function Is_Live (X : Safe_Buffer) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Buffer) return Vk.Buffer_T;
    procedure Create_Buffer
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Buffer; Success : out Boolean)
@@ -35,6 +41,9 @@ is
 
    type Safe_Buffer_View is private;
    function Is_Live (X : Safe_Buffer_View) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Buffer_View) return Vk.Buffer_View_T;
    procedure Create_Buffer_View
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Buffer_View; Success : out Boolean)
@@ -46,6 +55,9 @@ is
 
    type Safe_Image is private;
    function Is_Live (X : Safe_Image) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Image) return Vk.Image_T;
    procedure Create_Image
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Image; Success : out Boolean)
@@ -57,6 +69,9 @@ is
 
    type Safe_Image_View is private;
    function Is_Live (X : Safe_Image_View) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Image_View) return Vk.Image_View_T;
    procedure Create_Image_View
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Image_View; Success : out Boolean)
@@ -68,6 +83,9 @@ is
 
    type Safe_Shader_Module is private;
    function Is_Live (X : Safe_Shader_Module) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Shader_Module) return Vk.Shader_Module_T;
    procedure Create_Shader_Module
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Shader_Module; Success : out Boolean)
@@ -79,6 +97,9 @@ is
 
    type Safe_Pipeline_Layout is private;
    function Is_Live (X : Safe_Pipeline_Layout) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Pipeline_Layout) return Vk.Pipeline_Layout_T;
    procedure Create_Pipeline_Layout
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Pipeline_Layout; Success : out Boolean)
@@ -90,6 +111,9 @@ is
 
    type Safe_Sampler is private;
    function Is_Live (X : Safe_Sampler) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Sampler) return Vk.Sampler_T;
    procedure Create_Sampler
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Sampler; Success : out Boolean)
@@ -101,6 +125,9 @@ is
 
    type Safe_Descriptor_Set_Layout is private;
    function Is_Live (X : Safe_Descriptor_Set_Layout) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Descriptor_Set_Layout) return Vk.Descriptor_Set_Layout_T;
    procedure Create_Descriptor_Set_Layout
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Descriptor_Set_Layout; Success : out Boolean)
@@ -112,6 +139,9 @@ is
 
    type Safe_Descriptor_Pool is private;
    function Is_Live (X : Safe_Descriptor_Pool) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Descriptor_Pool) return Vk.Descriptor_Pool_T;
    procedure Create_Descriptor_Pool
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Descriptor_Pool; Success : out Boolean)
@@ -123,6 +153,9 @@ is
 
    type Safe_Fence is private;
    function Is_Live (X : Safe_Fence) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Fence) return Vk.Fence_T;
    procedure Create_Fence
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Fence; Success : out Boolean)
@@ -134,6 +167,9 @@ is
 
    type Safe_Semaphore is private;
    function Is_Live (X : Safe_Semaphore) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Semaphore) return Vk.Semaphore_T;
    procedure Create_Semaphore
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Semaphore; Success : out Boolean)
@@ -145,6 +181,9 @@ is
 
    type Safe_Event is private;
    function Is_Live (X : Safe_Event) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Event) return Vk.Event_T;
    procedure Create_Event
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Event; Success : out Boolean)
@@ -156,6 +195,9 @@ is
 
    type Safe_Query_Pool is private;
    function Is_Live (X : Safe_Query_Pool) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Query_Pool) return Vk.Query_Pool_T;
    procedure Create_Query_Pool
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Query_Pool; Success : out Boolean)
@@ -167,6 +209,9 @@ is
 
    type Safe_Framebuffer is private;
    function Is_Live (X : Safe_Framebuffer) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Framebuffer) return Vk.Framebuffer_T;
    procedure Create_Framebuffer
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Framebuffer; Success : out Boolean)
@@ -178,6 +223,9 @@ is
 
    type Safe_Render_Pass is private;
    function Is_Live (X : Safe_Render_Pass) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Render_Pass) return Vk.Render_Pass_T;
    procedure Create_Render_Pass
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Render_Pass; Success : out Boolean)
@@ -189,6 +237,9 @@ is
 
    type Safe_Pipeline_Cache is private;
    function Is_Live (X : Safe_Pipeline_Cache) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Pipeline_Cache) return Vk.Pipeline_Cache_T;
    procedure Create_Pipeline_Cache
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Pipeline_Cache; Success : out Boolean)
@@ -200,6 +251,9 @@ is
 
    type Safe_Descriptor_Update_Template is private;
    function Is_Live (X : Safe_Descriptor_Update_Template) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Descriptor_Update_Template) return Vk.Descriptor_Update_Template_T;
    procedure Create_Descriptor_Update_Template
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Descriptor_Update_Template; Success : out Boolean)
@@ -211,6 +265,9 @@ is
 
    type Safe_Sampler_Ycbcr_Conversion is private;
    function Is_Live (X : Safe_Sampler_Ycbcr_Conversion) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Sampler_Ycbcr_Conversion) return Vk.Sampler_Ycbcr_Conversion_T;
    procedure Create_Sampler_Ycbcr_Conversion
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Sampler_Ycbcr_Conversion; Success : out Boolean)
@@ -222,6 +279,9 @@ is
 
    type Safe_Private_Data_Slot is private;
    function Is_Live (X : Safe_Private_Data_Slot) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : Safe_Private_Data_Slot) return Vk.Private_Data_Slot_T;
    procedure Create_Private_Data_Slot
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out Safe_Private_Data_Slot; Success : out Boolean)
@@ -239,119 +299,139 @@ private
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Command_Pool) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Command_Pool) return Vk.Command_Pool_T is (X.Handle);
 
    type Safe_Buffer is record
       Handle : Vk.Buffer_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Buffer) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Buffer) return Vk.Buffer_T is (X.Handle);
 
    type Safe_Buffer_View is record
       Handle : Vk.Buffer_View_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Buffer_View) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Buffer_View) return Vk.Buffer_View_T is (X.Handle);
 
    type Safe_Image is record
       Handle : Vk.Image_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Image) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Image) return Vk.Image_T is (X.Handle);
 
    type Safe_Image_View is record
       Handle : Vk.Image_View_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Image_View) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Image_View) return Vk.Image_View_T is (X.Handle);
 
    type Safe_Shader_Module is record
       Handle : Vk.Shader_Module_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Shader_Module) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Shader_Module) return Vk.Shader_Module_T is (X.Handle);
 
    type Safe_Pipeline_Layout is record
       Handle : Vk.Pipeline_Layout_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Pipeline_Layout) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Pipeline_Layout) return Vk.Pipeline_Layout_T is (X.Handle);
 
    type Safe_Sampler is record
       Handle : Vk.Sampler_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Sampler) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Sampler) return Vk.Sampler_T is (X.Handle);
 
    type Safe_Descriptor_Set_Layout is record
       Handle : Vk.Descriptor_Set_Layout_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Descriptor_Set_Layout) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Descriptor_Set_Layout) return Vk.Descriptor_Set_Layout_T is (X.Handle);
 
    type Safe_Descriptor_Pool is record
       Handle : Vk.Descriptor_Pool_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Descriptor_Pool) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Descriptor_Pool) return Vk.Descriptor_Pool_T is (X.Handle);
 
    type Safe_Fence is record
       Handle : Vk.Fence_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Fence) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Fence) return Vk.Fence_T is (X.Handle);
 
    type Safe_Semaphore is record
       Handle : Vk.Semaphore_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Semaphore) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Semaphore) return Vk.Semaphore_T is (X.Handle);
 
    type Safe_Event is record
       Handle : Vk.Event_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Event) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Event) return Vk.Event_T is (X.Handle);
 
    type Safe_Query_Pool is record
       Handle : Vk.Query_Pool_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Query_Pool) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Query_Pool) return Vk.Query_Pool_T is (X.Handle);
 
    type Safe_Framebuffer is record
       Handle : Vk.Framebuffer_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Framebuffer) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Framebuffer) return Vk.Framebuffer_T is (X.Handle);
 
    type Safe_Render_Pass is record
       Handle : Vk.Render_Pass_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Render_Pass) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Render_Pass) return Vk.Render_Pass_T is (X.Handle);
 
    type Safe_Pipeline_Cache is record
       Handle : Vk.Pipeline_Cache_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Pipeline_Cache) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Pipeline_Cache) return Vk.Pipeline_Cache_T is (X.Handle);
 
    type Safe_Descriptor_Update_Template is record
       Handle : Vk.Descriptor_Update_Template_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Descriptor_Update_Template) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Descriptor_Update_Template) return Vk.Descriptor_Update_Template_T is (X.Handle);
 
    type Safe_Sampler_Ycbcr_Conversion is record
       Handle : Vk.Sampler_Ycbcr_Conversion_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Sampler_Ycbcr_Conversion) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Sampler_Ycbcr_Conversion) return Vk.Sampler_Ycbcr_Conversion_T is (X.Handle);
 
    type Safe_Private_Data_Slot is record
       Handle : Vk.Private_Data_Slot_T := System.Null_Address;
       Live   : Boolean := False;
    end record;
    function Is_Live (X : Safe_Private_Data_Slot) return Boolean is (X.Live);
+   function Raw_Handle (X : Safe_Private_Data_Slot) return Vk.Private_Data_Slot_T is (X.Handle);
 
 end Vk_Safe_Gen;

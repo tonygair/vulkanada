@@ -182,6 +182,9 @@ func main() {
 		fmt.Fprintf(&vis, `
    type %[1]s is private;
    function Is_Live (X : %[1]s) return Boolean with Ghost;
+   --  Raw handle escape hatch: lets the (trusted) thick tier read the
+   --  underlying Vulkan handle to compose it into another object's create-info.
+   function Raw_Handle (X : %[1]s) return Vk.%[4]s;
    procedure %[2]s
      (Device : Vk_Safe.Safe_Device; Create_Info : System.Address;
       X : out %[1]s; Success : out Boolean)
@@ -190,7 +193,7 @@ func main() {
    procedure %[3]s (Device : Vk_Safe.Safe_Device; X : in out %[1]s)
      with Pre  => Vk_Safe.Is_Live (Device) and then Is_Live (X),
           Post => not Is_Live (X);
-`, safe, createSub, destroySub)
+`, safe, createSub, destroySub, ht)
 
 		fmt.Fprintf(&priv, `
    type %[1]s is record
@@ -198,6 +201,7 @@ func main() {
       Live   : Boolean := False;
    end record;
    function Is_Live (X : %[1]s) return Boolean is (X.Live);
+   function Raw_Handle (X : %[1]s) return Vk.%[2]s is (X.Handle);
 `, safe, ht)
 
 		fmt.Fprintf(&body, `
