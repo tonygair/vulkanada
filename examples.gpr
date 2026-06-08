@@ -18,12 +18,7 @@ project Examples is
 
    package Linker is
       for Default_Switches ("Ada") use
-        ("-L/opt/homebrew/lib", "-lvulkan", "-Wl,-rpath,/opt/homebrew/lib",
-         --  Vulkan extension entry points (NV/KHR/ARM/... vkCreate*) are not
-         --  exported by the loader -- they are vkGetProcAddr-loaded. The
-         --  generated safe layer imports them directly, so let the macOS
-         --  linker resolve them dynamically; we only call core (vkCreateBuffer).
-         "-Wl,-undefined,dynamic_lookup");
+        ("-L/opt/homebrew/lib", "-lvulkan", "-Wl,-rpath,/opt/homebrew/lib");
    end Linker;
 
 end Examples;
