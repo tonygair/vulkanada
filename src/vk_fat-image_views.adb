@@ -1,20 +1,43 @@
 pragma Ada_2022;
 
 with System;
-with Vk;
 
 package body Vk_Fat.Image_Views is
 
+   use type Interfaces.Unsigned_32;
+
+   --  Curated typed format -> raw Vk.Format_T. Hand-authored ten-entry table;
+   --  full ~200-entry parity is a generator deliverable, never extended here.
    function To_Raw_Format (F : Vk_Fat.Images.Image_Format) return Vk.Format_T is
    begin
-      return Vk.Format_T (Vk_Fat.Images.Image_Format'Pos (F));
+      case F is
+         when Vk_Fat.Images.R8_Unorm            => return Vk.FORMAT_R8_UNORM;
+         when Vk_Fat.Images.R8G8B8A8_Unorm      => return Vk.FORMAT_R8G8B8A8_UNORM;
+         when Vk_Fat.Images.R8G8B8A8_Srgb       => return Vk.FORMAT_R8G8B8A8_SRGB;
+         when Vk_Fat.Images.B8G8R8A8_Unorm      => return Vk.FORMAT_B8G8R8A8_UNORM;
+         when Vk_Fat.Images.B8G8R8A8_Srgb       => return Vk.FORMAT_B8G8R8A8_SRGB;
+         when Vk_Fat.Images.R16G16B16A16_Sfloat => return Vk.FORMAT_R16G16B16A16_SFLOAT;
+         when Vk_Fat.Images.R32G32B32A32_Sfloat => return Vk.FORMAT_R32G32B32A32_SFLOAT;
+         when Vk_Fat.Images.D16_Unorm           => return Vk.FORMAT_D16_UNORM;
+         when Vk_Fat.Images.D32_Sfloat          => return Vk.FORMAT_D32_SFLOAT;
+         when Vk_Fat.Images.D24_Unorm_S8_Uint   => return Vk.FORMAT_D24_UNORM_S8_UINT;
+      end case;
    end To_Raw_Format;
 
-   function Aspect_Of (F : Vk_Fat.Images.Image_Format) return Vk.Image_Aspect_Flags_T is
-      pragma Unreferenced (F);
+   --  Derive the view's aspect mask from its format: depth-only, depth+stencil,
+   --  or colour. Hand-authored alongside the curated format table above.
+   function To_Aspect (F : Vk_Fat.Images.Image_Format) return Vk.Image_Aspect_Flags_T is
    begin
-      return Vk.IMAGE_ASPECT_COLOR_BIT;
-   end Aspect_Of;
+      case F is
+         when Vk_Fat.Images.D16_Unorm
+            | Vk_Fat.Images.D32_Sfloat =>
+            return Vk.IMAGE_ASPECT_DEPTH_BIT;
+         when Vk_Fat.Images.D24_Unorm_S8_Uint =>
+            return Vk.IMAGE_ASPECT_DEPTH_BIT or Vk.IMAGE_ASPECT_STENCIL_BIT;
+         when others =>
+            return Vk.IMAGE_ASPECT_COLOR_BIT;
+      end case;
+   end To_Aspect;
 
    function Create_Image_View
      (Device : Vk_Safe.Safe_Device;
@@ -32,7 +55,7 @@ package body Vk_Fat.Image_Views is
                                g => Vk.COMPONENT_SWIZZLE_IDENTITY,
                                b => Vk.COMPONENT_SWIZZLE_IDENTITY,
                                a => Vk.COMPONENT_SWIZZLE_IDENTITY),
-         subresource_Range => (aspect_Mask      => Aspect_Of (Format),
+         subresource_Range => (aspect_Mask      => To_Aspect (Format),
                                base_Mip_Level   => 0,
                                level_Count      => 1,
                                base_Array_Layer => 0,

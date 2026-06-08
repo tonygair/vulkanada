@@ -31,6 +31,7 @@ pragma Ada_2022;
 
 with Ada.Finalization;
 with Interfaces;
+with Vk;
 with Vk_Safe;
 with Vk_Safe_Gen;
 
@@ -73,6 +74,10 @@ package Vk_Fat is
    function Is_Valid    (B : Buffer) return Boolean;
    function Last_Status (B : Buffer) return Status;
 
+   --  Raw handle escape hatch -- the underlying VkBuffer, for composing this
+   --  buffer into another object's create-info (e.g. a buffer view of it).
+   function Raw_Handle (B : Buffer) return Vk.Buffer_T;
+
 private
 
    type Buffer is new Ada.Finalization.Limited_Controlled with record
@@ -87,5 +92,8 @@ private
 
    function Is_Valid    (B : Buffer) return Boolean is (B.Valid);
    function Last_Status (B : Buffer) return Status  is (B.Stat);
+
+   function Raw_Handle (B : Buffer) return Vk.Buffer_T is
+     (Vk_Safe_Gen.Raw_Handle (B.Handle));
 
 end Vk_Fat;
