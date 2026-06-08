@@ -119,6 +119,14 @@ one child package (`Vk_Fat.<Plural>`) except `Buffer`, which lives in the root
 | render          | Render_Pass, Framebuffer, Shader_Module                  |
 | misc            | Sampler, Query_Pool, Pipeline_Cache                      |
 
+**Scope today is lifecycle only** — each wrapper is a `Create_*` plus RAII
+teardown. It does *not* yet wrap the *operations* on a handle: binding or mapping
+memory, allocating and recording command buffers, queue submission, descriptor-set
+updates, draw commands. For those you drop to the thin (`Vk`) or safe (`Vk_Safe`)
+tier. `Vk_Fat` is the safe resource-acquisition layer today, not yet a complete
+rendering API — the ergonomic *pattern* is proven across 17 handles; the
+operational *breadth* is the work ahead.
+
 **Not yet wrapped** — the 3 remaining safe handles, all rarely used:
 `Descriptor_Update_Template`, `Sampler_Ycbcr_Conversion`, `Private_Data_Slot`.
 
