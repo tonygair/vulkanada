@@ -10,7 +10,8 @@ package body Vk_Fat.Samplers is
          when Nearest => Vk.FILTER_NEAREST,
          when Linear  => Vk.FILTER_LINEAR);
 
-   function To_Raw_Address (A : Sampler_Address_Mode) return Vk.Sampler_Address_Mode_T is
+   function To_Raw_Address_Mode
+     (A : Sampler_Address_Mode) return Vk.Sampler_Address_Mode_T is
      (case A is
          when Repeat          => Vk.SAMPLER_ADDRESS_MODE_REPEAT,
          when Mirrored_Repeat => Vk.SAMPLER_ADDRESS_MODE_MIRRORED_REPEAT,
@@ -22,6 +23,8 @@ package body Vk_Fat.Samplers is
       Min_Filter   : Sampler_Filter       := Linear;
       Address_Mode : Sampler_Address_Mode := Repeat) return Sampler
    is
+      Mode : constant Vk.Sampler_Address_Mode_T :=
+        To_Raw_Address_Mode (Address_Mode);
       Info : aliased Vk.Sampler_Create_Info_T :=
         (s_Type                   => Vk.STRUCTURE_TYPE_SAMPLER_CREATE_INFO,
          p_Next                   => System.Null_Address,
@@ -29,9 +32,9 @@ package body Vk_Fat.Samplers is
          mag_Filter               => To_Raw_Filter (Mag_Filter),
          min_Filter               => To_Raw_Filter (Min_Filter),
          mipmap_Mode              => Vk.SAMPLER_MIPMAP_MODE_LINEAR,
-         address_Mode_U           => To_Raw_Address (Address_Mode),
-         address_Mode_V           => To_Raw_Address (Address_Mode),
-         address_Mode_W           => To_Raw_Address (Address_Mode),
+         address_Mode_U           => Mode,
+         address_Mode_V           => Mode,
+         address_Mode_W           => Mode,
          mip_Lod_Bias             => 0.0,
          anisotropy_Enable        => 0,
          max_Anisotropy           => 1.0,
@@ -39,7 +42,7 @@ package body Vk_Fat.Samplers is
          compare_Op               => Vk.COMPARE_OP_ALWAYS,
          min_Lod                  => 0.0,
          max_Lod                  => 0.0,
-         border_Color             => Vk.BORDER_COLOR_INT_OPAQUE_BLACK,
+         border_Color             => Vk.BORDER_COLOR_FLOAT_OPAQUE_BLACK,
          unnormalized_Coordinates => 0);
       Succeeded : Boolean;
    begin

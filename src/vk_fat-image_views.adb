@@ -1,10 +1,3 @@
---  Body for Vk_Fat.Image_Views. FORGED from the .ads (the moat spec) via the
---  body-fill pipeline, mirroring the Buffer pattern-setter's style. Trusted
---  ergonomic glue (SPARK off): it marshals typed Ada -> the raw C create-info
---  and drives the proven safe tier. FIRST cross-handle subsystem: it reads the
---  source image's VkImage through Vk_Fat.Images.Raw_Handle for the view's
---  create-info image field.
-
 pragma Ada_2022;
 
 with System;
@@ -12,27 +5,16 @@ with Vk;
 
 package body Vk_Fat.Image_Views is
 
-   use Vk_Fat.Images;
+   function To_Raw_Format (F : Vk_Fat.Images.Image_Format) return Vk.Format_T is
+   begin
+      return Vk.Format_T (Vk_Fat.Images.Image_Format'Pos (F));
+   end To_Raw_Format;
 
-   --  Typed image format -> the raw Vk format enum. The caller never sees C.
-   function To_Raw_Format (F : Image_Format) return Vk.Format_T is
-     (case F is
-         when R8_Unorm            => Vk.FORMAT_R8_UNORM,
-         when R8G8B8A8_Unorm      => Vk.FORMAT_R8G8B8A8_UNORM,
-         when R8G8B8A8_Srgb       => Vk.FORMAT_R8G8B8A8_SRGB,
-         when B8G8R8A8_Unorm      => Vk.FORMAT_B8G8R8A8_UNORM,
-         when B8G8R8A8_Srgb       => Vk.FORMAT_B8G8R8A8_SRGB,
-         when R16G16B16A16_Sfloat => Vk.FORMAT_R16G16B16A16_SFLOAT,
-         when R32G32B32A32_Sfloat => Vk.FORMAT_R32G32B32A32_SFLOAT,
-         when D16_Unorm           => Vk.FORMAT_D16_UNORM,
-         when D32_Sfloat          => Vk.FORMAT_D32_SFLOAT,
-         when D24_Unorm_S8_Uint   => Vk.FORMAT_D24_UNORM_S8_UINT);
-
-   --  Colour vs depth aspect, derived from the view format.
-   function Aspect_Of (F : Image_Format) return Vk.Image_Aspect_Flags_T is
-     (if F in D16_Unorm | D32_Sfloat | D24_Unorm_S8_Uint
-      then Vk.IMAGE_ASPECT_DEPTH_BIT
-      else Vk.IMAGE_ASPECT_COLOR_BIT);
+   function Aspect_Of (F : Vk_Fat.Images.Image_Format) return Vk.Image_Aspect_Flags_T is
+      pragma Unreferenced (F);
+   begin
+      return Vk.IMAGE_ASPECT_COLOR_BIT;
+   end Aspect_Of;
 
    function Create_Image_View
      (Device : Vk_Safe.Safe_Device;
@@ -40,23 +22,21 @@ package body Vk_Fat.Image_Views is
       Format : Vk_Fat.Images.Image_Format) return Image_View
    is
       Info : aliased Vk.Image_View_Create_Info_T :=
-        (s_Type     => Vk.STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
-         p_Next     => System.Null_Address,
-         flags      => 0,
-         image      => Vk_Fat.Images.Raw_Handle (Source),
-         view_Type  => Vk.IMAGE_VIEW_TYPE_2D,
-         format     => To_Raw_Format (Format),
-         components =>
-           (r => Vk.COMPONENT_SWIZZLE_IDENTITY,
-            g => Vk.COMPONENT_SWIZZLE_IDENTITY,
-            b => Vk.COMPONENT_SWIZZLE_IDENTITY,
-            a => Vk.COMPONENT_SWIZZLE_IDENTITY),
-         subresource_Range =>
-           (aspect_Mask      => Aspect_Of (Format),
-            base_Mip_Level   => 0,
-            level_Count      => 1,
-            base_Array_Layer => 0,
-            layer_Count      => 1));
+        (s_Type            => Vk.STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
+         p_Next            => System.Null_Address,
+         flags             => 0,
+         image             => Vk_Fat.Images.Raw_Handle (Source),
+         view_Type         => Vk.IMAGE_VIEW_TYPE_2D,
+         format            => To_Raw_Format (Format),
+         components        => (r => Vk.COMPONENT_SWIZZLE_IDENTITY,
+                               g => Vk.COMPONENT_SWIZZLE_IDENTITY,
+                               b => Vk.COMPONENT_SWIZZLE_IDENTITY,
+                               a => Vk.COMPONENT_SWIZZLE_IDENTITY),
+         subresource_Range => (aspect_Mask      => Aspect_Of (Format),
+                               base_Mip_Level   => 0,
+                               level_Count      => 1,
+                               base_Array_Layer => 0,
+                               layer_Count      => 1));
       Succeeded : Boolean;
    begin
       return V : Image_View do
